@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Luyện Thi TN THPT — Lớp 10 Dạy Thêm · Version 9 (Units 1–5)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Nunito',sans-serif;background:linear-gradient(180deg,#FDFBF3 0%,#EFF6FF 55%,#FEF3C7 130%);color:#12263A;padding:22px 14px 70px;min-height:100vh}
+  .wrap{max-width:900px;margin:0 auto}
+  header{text-align:center;padding:30px 18px 24px;background:linear-gradient(135deg,#7F1D1D,#B91C1C 45%,#1D4ED8);color:#fff;border-radius:22px;box-shadow:0 14px 30px rgba(127,29,29,.30)}
+  header .badge{display:inline-block;background:#F59E0B;color:#451A03;font-weight:800;padding:5px 16px;border-radius:999px;font-size:13px;letter-spacing:1.2px}
+  header h1{font-family:'Baloo 2',cursive;font-size:clamp(25px,5.2vw,38px);margin:12px 0 6px;line-height:1.18}
+  header p{color:#FDE68A;font-size:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 10px rgba(18,38,58,.08),0 14px 30px rgba(18,38,58,.10);padding:22px;margin-top:18px;border-top:6px solid #1D4ED8}
+  .card.gold{border-top-color:#F59E0B}
+  .card.red{border-top-color:#B91C1C}
+  h2{font-family:'Baloo 2',cursive;font-size:24px;color:#12263A;margin-bottom:6px}
+  .sub{color:#4E6A82;font-size:15.5px;line-height:1.5}
+  input[type=text]{width:100%;padding:13px 15px;font-size:17px;border:2px solid #CFE0DA;border-radius:12px;margin:8px 0 10px;font-family:inherit}
+  input[type=text]:focus{outline:none;border-color:#1D4ED8}
+  .btn{background:#12263A;color:#fff;border:none;padding:13px 30px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(18,38,58,.25)}
+  .btn:hover{background:#1D3A5F}
+  .btn.blue{background:#1D4ED8}.btn.blue:hover{background:#1E40AF}
+  .btn.gold{background:#F59E0B;color:#451A03}.btn.gold:hover{background:#D97706}
+  .btn.small{padding:9px 22px;font-size:15px}
+  .gfc-stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .gfc-progress{width:min(680px,94%);height:10px;background:#E2E8F0;border-radius:999px;overflow:hidden}
+  .gfc-progress>div{height:100%;background:linear-gradient(90deg,#2563EB,#7C3AED);width:5%;transition:width .3s}
+  .gfc-count{font-weight:800;color:#475569;font-size:16px}
+  .gfc-card{width:min(620px,94%);height:min(572px,76dvh);perspective:1200px;cursor:pointer}
+  .gfc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s}
+  .gfc-card.flipped .gfc-inner{transform:rotateY(180deg)}
+  .gfc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;box-shadow:0 12px 30px rgba(30,58,138,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;overflow:hidden}
+  .gfc-front{background:linear-gradient(150deg,#FFFFFF,#DBEAFE);border:3px solid #93C5FD;justify-content:flex-start;padding:10px}
+  .gfc-pic{width:min(100%,570px);aspect-ratio:3/2;flex:0 0 auto;border-radius:14px;overflow:hidden;background:#E0E7FF;margin:0 auto 8px}
+  .gfc-pic img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+  .gfc-clue{flex:1;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,2.8vw,25px);font-weight:800;color:#1E3A8A;line-height:1.3;padding:2px 10px}
+  .gfc-btnrow{display:flex;gap:10px;margin-top:2px}
+  .gfc-back{background:linear-gradient(150deg,#FFFFFF,#FEF3C7);border:3px solid #FCD34D;transform:rotateY(180deg);justify-content:flex-start;padding-top:18px;overflow-y:auto}
+  .gfc-back .gfc-word{font-size:clamp(26px,4.6vw,42px)}
+  .gfc-word{font-size:clamp(30px,5.4vw,50px);font-weight:900;color:#1E3A8A;line-height:1.15}
+  .gfc-hint{margin-top:8px;font-size:clamp(14px,2vw,17px);color:#64748B;font-weight:700}
+  .gfc-pos{display:inline-block;background:#7C3AED;color:#fff;font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+  .gfc-ipa{font-size:clamp(19px,3vw,26px);color:#B45309;font-weight:800}
+  .gfc-vn{margin-top:8px;background:#DCFCE7;color:#166534;font-weight:800;font-size:clamp(17px,2.6vw,22px);padding:5px 16px;border-radius:999px}
+  .gfc-def{margin-top:12px;font-size:clamp(16px,2.4vw,20px);color:#1F2937;line-height:1.45}
+  .gfc-ex{margin-top:10px;font-size:clamp(15px,2.2vw,19px);color:#334155;font-style:italic;line-height:1.45}
+  .gfc-ex b{color:#B91C1C;font-style:normal}
+  .giconbtn{width:42px;height:42px;border-radius:50%;border:none;background:#2563EB;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(37,99,235,.35)}
+  .giconbtn:active{transform:scale(.94)}
+  .gfc-nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .gnavbtn{border:none;background:#0F172A;color:#fff;font-weight:800;font-size:17px;padding:11px 22px;border-radius:999px;cursor:pointer}
+  .gnavbtn.flip{background:#D97706}
+  .gfc-pic{width:min(100%,492px)}
+  .mission-head{display:flex;align-items:center;gap:12px;margin-top:34px}
+  .mission-head .ic{font-size:34px;background:#fff;border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(18,38,58,.15)}
+  .mission-head h2{font-size:25px}
+  .mission-head p{color:#4E6A82;font-size:14.5px;font-weight:700}
+  .part-intro{font-size:16px;font-weight:700;color:#7F1D1D;margin:16px 2px 4px}
+  .q{font-size:17.5px;font-weight:700;line-height:1.5;margin-bottom:6px}
+  .passage{background:#FFFBEB;border-left:5px solid #F59E0B;border-radius:10px;padding:15px 17px;font-size:16.5px;line-height:1.65;margin:12px 0 4px;color:#173F57}
+  .opts label{display:block;padding:11px 15px;border:2px solid #E1E9E6;border-radius:12px;margin:8px 0;cursor:pointer;font-size:16.5px;transition:.15s;background:#FDFEFE;line-height:1.45}
+  .opts label:hover{border-color:#1D4ED8;background:#EFF6FF}
+  .opts input{margin-right:9px;transform:scale(1.2)}
+  .opts label.correct{border-color:#1E9E6A;background:#E7F7EF}
+  .opts label.wrong{border-color:#D64545;background:#FDECEC}
+  .explain{display:none;margin-top:12px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;border-radius:10px;padding:11px 14px;font-size:15.5px;line-height:1.55}
+  .feedback{font-weight:800;margin-top:9px;font-size:16px;min-height:20px}
+  .ok{color:#1E9E6A}.no{color:#D64545}
+  .progress{text-align:center;font-weight:800;color:#7F1D1D;margin-top:22px;font-size:17px}
+  #mainArea{display:none}
+  #report{display:none;text-align:center}
+  #report .score{font-family:'Baloo 2',cursive;font-size:52px;font-weight:800;color:#12263A}
+  .per{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+  .per span{background:#EFF6FF;border:2px solid #BFDBFE;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14.5px}
+  .code{font-family:ui-monospace,monospace;background:#12263A;color:#FDE68A;padding:10px 14px;border-radius:10px;font-size:13.5px;display:inline-block;margin-top:8px;word-break:break-all;max-width:100%}
+  .small{font-size:14px;color:#4E6A82;margin-top:10px;line-height:1.55}
+  footer{text-align:center;margin-top:34px;color:#7C2D12;font-weight:700;font-size:14.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">📚 GLOBAL SUCCESS 10 · UNITS 1–5 📚</span>
+    <h1>GAME LUYỆN THI TN THPT — LỚP 10 DẠY THÊM (VERSION 9)</h1>
+    <p>Dạng đề thi tốt nghiệp THPT 2026 · 20 flashcards + 40 câu · Thời gian gợi ý: 50 phút</p>
+  </header>
+
+  <div class="card" id="startCard">
+    <h2>🎯 Chào bạn!</h2>
+    <p class="sub">Nhập tên của bạn rồi bấm <b>Start</b>. Trước hết, ôn <b>20 flashcards từ vựng</b> (nhìn hình, đoán từ). Sau đó làm <b>mock test 40 câu</b> đúng dạng đề thi tốt nghiệp 2026: <b>Sắp xếp (5) · Điền mệnh đề/cụm từ (5) · Đọc hiểu 1 (10) · Đọc hiểu 2 (8) · Flyer (6) · Leaflet (6)</b>. Mỗi câu có nút <b>Check</b> riêng kèm giải thích tiếng Việt — cứ bình tĩnh làm hết 40 câu nhé!</p>
+    <input type="text" id="studentName" placeholder="Nhập họ tên của bạn...">
+    <button class="btn blue" onclick="startGame()">🚀 Start — Bắt đầu!</button>
+    <p class="small">Có <b>mã khôi phục</b> từ lần làm trước? Dán mã vào ô dưới rồi bấm Restore để làm tiếp đúng chỗ cũ:<br>
+    <input type="text" id="restoreCode" placeholder="Recovery code (T10M9-...)">
+    <button class="btn small gold" onclick="restoreGame()">Restore</button></p>
+  </div>
+
+  <div id="mainArea">
+    <div class="card gold">
+      <h2>🃏 Flashcards — Ôn 20 từ vựng Units 1–5 trước khi thi</h2>
+      <p class="sub">Nhìn hình + đọc gợi ý tiếng Anh để đoán từ — rồi bấm vào thẻ để lật xem đáp án. Bấm 🔊 để nghe phát âm giọng Anh-Anh.</p>
+      <div class="gfc-stage">
+        <div class="gfc-count" id="gfcCount"></div>
+        <div class="gfc-progress"><div id="gfcBar"></div></div>
+        <div class="gfc-card" id="gfcCard" onclick="gfcFlip()"><div class="gfc-inner" id="gfcInner"></div></div>
+        <div class="gfc-nav"><button class="gnavbtn" onclick="gfcMove(-1)">← Prev</button><button class="gnavbtn flip" onclick="gfcFlip()">🔄 Flip</button><button class="gnavbtn" onclick="gfcMove(1)">Next →</button></div>
+      </div>
+    </div>
+
+    <div id="sections"></div>
+
+    <p class="progress" id="progressLine">Đã kiểm tra: 0 / 40 câu 📚</p>
+
+    <div class="card gold" id="report">
+      <h2>🏆 PROGRESS REPORT — THẺ BÁO CÁO ĐIỂM</h2>
+      <p style="font-size:18px;margin-top:4px" id="reportName"></p>
+      <div class="score" id="reportScore"></div>
+      <div class="per" id="reportPer"></div>
+      <p id="reportFc" style="font-size:16.5px;font-weight:800;color:#7C2D12"></p>
+      <p id="reportMsg" style="font-size:16.5px;line-height:1.55"></p>
+      <p class="small">Chụp màn hình báo cáo này gửi cho cô giáo nhé! 📸<br>Mã khôi phục tiến độ (lần sau dán vào ô Restore ở màn hình đầu để làm tiếp):</p>
+      <div class="code" id="reportCode"></div>
+    </div>
+  </div>
+  <footer>✍️ Created by Mrs. Thanh Giang — Giáo viên tiếng Anh, Trường THPT Chuyên Thoại Ngọc Hầu, tỉnh An Giang</footer>
+</div>
+
+<script>
+var DATA = {"flashcards": [{"word": "homemaker", "ipa": "/ˈhəʊmmeɪkə(r)/", "pos": "noun", "vn": "người nội trợ", "def": "a person who manages a home and takes care of the family instead of having a paid job", "hint": "This person stays at home to cook, clean and look after the children instead of going out to work.", "ex": "My grandmother was a homemaker who raised five children on her own."}, {"word": "enormous", "ipa": "/ɪˈnɔːməs/", "pos": "adjective", "vn": "khổng lồ, to lớn", "def": "extremely large in size or amount", "hint": "This word describes something that is far bigger than normal, like an elephant standing next to a bicycle.", "ex": "The new shopping centre is enormous, with more than 300 shops inside."}, {"word": "financial", "ipa": "/faɪˈnænʃl/", "pos": "adjective", "vn": "thuộc về tài chính, tiền bạc", "def": "connected with money and the way it is managed", "hint": "This word describes anything related to money, such as help, problems or decisions about spending.", "ex": "The charity gives financial support to poor students every year."}, {"word": "duty", "ipa": "/ˈdjuːti/", "pos": "noun", "vn": "nhiệm vụ, bổn phận", "def": "something that you have to do because it is your job or your responsibility", "hint": "It is the thing you feel you must do because it is your responsibility, not simply because you want to.", "ex": "It is a nurse's duty to take good care of her patients."}, {"word": "eco-friendly", "ipa": "/ˌiːkəʊ ˈfrendli/", "pos": "adjective", "vn": "thân thiện với môi trường", "def": "not harmful to the environment", "hint": "Products with this quality do not harm nature, like cloth bags instead of plastic ones.", "ex": "We always choose eco-friendly products when we go shopping."}, {"word": "carbon", "ipa": "/ˈkɑːbən/", "pos": "noun", "vn": "các-bon", "def": "a chemical element that is found in all living things and in fuels such as coal", "hint": "This element is in coal, in diamonds and in every living thing; plants take in a gas made from it.", "ex": "Burning coal releases a large amount of carbon into the air."}, {"word": "release", "ipa": "/rɪˈliːs/", "pos": "verb", "vn": "thải ra; phát hành, cho ra mắt", "def": "to let a substance go out into the air or water; to make something available to the public", "hint": "Factories do this when smoke goes out of their chimneys into the air; singers also do this when a new song comes out.", "ex": "Cars release harmful gases into the atmosphere every day."}, {"word": "absorb", "ipa": "/əbˈzɔːb/", "pos": "verb", "vn": "hấp thụ, thấm hút", "def": "to take in a liquid, gas or energy and keep it", "hint": "A sponge does this with water, and trees do this with the gas that we breathe out.", "ex": "Forests absorb carbon dioxide and give us clean air in return."}, {"word": "upload", "ipa": "/ˌʌpˈləʊd/", "pos": "verb", "vn": "tải lên, đăng lên (mạng)", "def": "to send files or information from your device to the internet or another computer", "hint": "You do the opposite of downloading when you put your photos or videos onto the internet for others to see.", "ex": "She uploaded the video of her song to YouTube last night."}, {"word": "fame", "ipa": "/feɪm/", "pos": "noun", "vn": "danh tiếng, sự nổi tiếng", "def": "the state of being known and talked about by very many people", "hint": "Singers and actors have a lot of this; almost everybody in the country knows their names and faces.", "ex": "The young singer rose to fame after winning the national contest."}, {"word": "unemployed", "ipa": "/ˌʌnɪmˈplɔɪd/", "pos": "adjective", "vn": "thất nghiệp, không có việc làm", "def": "without a job although you are able to work", "hint": "This describes people who want to work but cannot find a job at the moment.", "ex": "The new factory will create jobs for unemployed young people in the town."}, {"word": "dedicate", "ipa": "/ˈdedɪkeɪt/", "pos": "verb", "vn": "cống hiến, dành hết (thời gian, công sức)", "def": "to give a lot of your time and energy to something that you believe is important", "hint": "You do this when you give all your free time and effort to one important purpose, like helping the poor.", "ex": "He dedicated his whole life to teaching children in remote areas."}, {"word": "access", "ipa": "/ˈækses/", "pos": "noun", "vn": "sự tiếp cận, cơ hội sử dụng", "def": "the opportunity or right to use, see or get something", "hint": "Without the internet, students in small villages have very little of this to online lessons and libraries.", "ex": "Thanks to the internet, students now have access to millions of free books."}, {"word": "inspiration", "ipa": "/ˌɪnspəˈreɪʃn/", "pos": "noun", "vn": "nguồn cảm hứng", "def": "a person or thing that gives you new ideas and the wish to create something", "hint": "It is the person or thing that suddenly gives you a great new idea for a song, a story or a painting.", "ex": "Nature is a great source of inspiration for many songwriters."}, {"word": "imitation", "ipa": "/ˌɪmɪˈteɪʃn/", "pos": "noun", "vn": "sự bắt chước; vật mô phỏng", "def": "a copy of something real, or the act of copying the way someone speaks or behaves", "hint": "It looks or sounds almost like the real thing, but it is only a copy — like plastic flowers in a vase.", "ex": "Her imitation of the famous singer made the whole class laugh."}, {"word": "tidy", "ipa": "/ˈtaɪdi/", "pos": "adjective", "vn": "gọn gàng, ngăn nắp", "def": "arranged neatly, with everything in its right place", "hint": "A room looks like this when every book, shoe and toy is in its proper place and nothing is on the floor.", "ex": "Please keep your desk tidy before the teacher comes in."}, {"word": "neat", "ipa": "/niːt/", "pos": "adjective", "vn": "gọn gàng, sạch sẽ, ngăn nắp", "def": "carefully arranged and clean; not messy", "hint": "Handwriting earns this praise when every letter is clear, even and written in a straight line.", "ex": "Her notebook is always neat, with beautiful handwriting."}, {"word": "gifted", "ipa": "/ˈɡɪftɪd/", "pos": "adjective", "vn": "có năng khiếu, có tài năng thiên bẩm", "def": "having a natural ability to do something very well", "hint": "This word describes a child who can play the piano or draw beautifully without much training, as if born with the talent.", "ex": "The school has a special class for gifted young musicians."}, {"word": "harmony", "ipa": "/ˈhɑːməni/", "pos": "noun", "vn": "sự hòa âm; sự hài hòa", "def": "a pleasant combination of musical notes played or sung at the same time; a peaceful agreement", "hint": "In a choir, this is the beautiful sound made when different voices sing different notes together at the same time.", "ex": "The two singers sang in perfect harmony throughout the song."}, {"word": "lyrics", "ipa": "/ˈlɪrɪks/", "pos": "noun", "vn": "lời bài hát", "def": "the words of a song", "hint": "These are the words you sing along to in a song — you may love the music but still forget these.", "ex": "She wrote both the music and the lyrics of the song herself."}], "sections": [{"key": "arr", "title": "Phần 1 · Sắp xếp câu", "icon": "🔀", "parts": [{"intro": "Sắp xếp các câu sau thành một đoạn hội thoại / đoạn văn có nghĩa. (Các câu được in KHÔNG theo thứ tự đúng.)", "passage": null, "qs": [{"q": "Put the sentences in the correct order to make a meaningful <b>conversation</b>.<br>a. Linh: I can remind everyone to unplug the TV and chargers at night.<br>b. Mum: Perfect. If we all work together, our home will become much greener.<br>c. Mum: Our electricity bill was enormous last month. We need to change our habits.<br>d. Tuan: How about turning off the lights and fans whenever we leave a room?<br>e. Mum: Good idea. And we should take shorter showers to save water, too.", "options": ["c – d – e – a – b", "c – e – d – a – b", "d – c – e – b – a", "c – d – a – e – b"], "answer": 0, "explain": "Trình tự hợp lí: Mẹ nêu vấn đề hóa đơn điện quá cao (c) → Tuấn đề xuất tắt đèn, quạt khi ra khỏi phòng (d) → Mẹ đồng ý và thêm ý tiết kiệm nước (e) → Linh nhận nhắc mọi người rút phích cắm (a) → Mẹ chốt lại kế hoạch (b).", "id": "Q1", "num": 1}, {"q": "Put the sentences in the correct order to make a meaningful <b>conversation</b>.<br>a. Nam: Then let's practise every afternoon. Mai will sing the main part, and I'll play the guitar.<br>b. Hoa: Great choice! Its lyrics are meaningful and the melody is easy to remember.<br>c. Hoa: Our group will sing at the school concert next Friday. Have we chosen a song yet?<br>d. Hoa: Agreed. If we rehearse carefully, our performance will be a success.<br>e. Nam: Not yet. I suggest a song about protecting the environment.", "options": ["e – c – b – a – d", "c – b – e – a – d", "c – e – b – a – d", "c – e – a – b – d"], "answer": 2, "explain": "Hoa mở đầu bằng câu hỏi đã chọn bài hát chưa (c) → Nam đề xuất bài về bảo vệ môi trường (e) → Hoa khen lời bài hát ý nghĩa (b) → Nam lên kế hoạch tập luyện và phân vai (a) → Hoa đồng ý, kết thúc hội thoại (d).", "id": "Q2", "num": 2}, {"q": "Put the sentences in the correct order to make a meaningful <b>paragraph</b>.<br>a. Plastic bottles and old newspapers are sold to a local recycling company.<br>b. By doing these simple things, the family has reduced its waste by half in just one year.<br>c. Every morning, the Nguyen family sorts their rubbish into three different bins.<br>d. Thanks to this compost, their vegetables grow well without any chemical fertilisers.<br>e. Food waste goes into a small box in the garden, where it slowly turns into compost.", "options": ["c – d – e – a – b", "c – e – d – a – b", "e – c – d – a – b", "c – e – a – d – b"], "answer": 1, "explain": "Đoạn văn mở đầu bằng việc phân loại rác mỗi sáng (c) → rác thực phẩm được ủ thành compost (e) → nhờ compost mà rau lớn tốt (d) → chai nhựa và báo cũ bán cho công ty tái chế (a) → câu kết nêu kết quả: lượng rác giảm một nửa (b).", "id": "Q3", "num": 3}, {"q": "Put the sentences in the correct order to make a meaningful <b>conversation</b>.<br>a. Minh: Lan has a gifted voice, so she will sing the main part, and we'll sing in harmony with her.<br>b. Teacher: Excellent. I'll book the music room for your group this weekend.<br>c. Teacher: Your group sang beautifully in class today. Would you like to join the English Singing Contest?<br>d. Minh: We'd love to, but we only have two weeks to prepare.<br>e. Teacher: That's enough if you practise every day. Who will be the main singer?", "options": ["c – e – d – a – b", "d – c – e – a – b", "c – d – a – e – b", "c – d – e – a – b"], "answer": 3, "explain": "Cô giáo mời nhóm tham gia cuộc thi (c) → Minh nhận lời nhưng lo chỉ có hai tuần (d) → Cô động viên và hỏi ai hát chính (e) → Minh phân công Lan hát chính (a) → Cô hứa đặt phòng nhạc (b).", "id": "Q4", "num": 4}, {"q": "Put the sentences in the correct order to make a meaningful <b>letter</b>.<br>a. We grow tomatoes, herbs and green vegetables in old plastic boxes.<br>b. Dear Uncle Hai,<br>c. Next month, we hope to invite you to dinner and cook the vegetables we grow ourselves.<br>d. Our family has just started a small garden on the rooftop of our house.<br>e. Every evening, my sister and I water the plants with water saved from washing rice.", "options": ["b – d – e – a – c", "d – b – a – e – c", "b – d – a – e – c", "b – a – d – e – c"], "answer": 2, "explain": "Bức thư bắt đầu bằng lời chào (b) → giới thiệu khu vườn mới trên sân thượng (d) → kể những loại cây trồng trong hộp nhựa cũ (a) → việc tưới cây mỗi tối bằng nước vo gạo (e) → lời mời chú đến ăn tối kết thư (c).", "id": "Q5", "num": 5}]}], "max": 5}, {"key": "cloze", "title": "Phần 2 · Điền mệnh đề / cụm từ", "icon": "🧩", "parts": [{"intro": "Đọc đoạn văn và chọn mệnh đề / cụm từ đúng để điền vào chỗ trống.", "passage": "ANNOUNCEMENT: CHARITY CONCERT — MELODIES OF HOPE<br>Tran Phu High School is proud to announce a special charity concert (6) ______. The concert will take place in the school hall on Saturday, 20 December, from 7:00 to 9:30 p.m. All the money from ticket sales will be used (7) ______. During the evening, our talented students will perform famous songs, traditional dances and a short play (8) ______. We are also honoured to welcome a well-known singer (9) ______. Tickets are available at the school office from Monday, and students (10) ______ are advised to book early because seats are limited. Join us for a night of music and kindness!", "qs": [{"q": "Blank (6)", "options": ["which many students have asked the school to cancel this year", "which aims to raise money for poor children in mountainous areas", "because the school hall will be repaired all that week", "although all the tickets were sold out two weeks ago"], "answer": 1, "explain": "Mệnh đề quan hệ 'which aims to raise money for poor children in mountainous areas' nêu đúng mục đích của buổi hòa nhạc từ thiện và nối hợp ngữ pháp sau 'a special charity concert'.", "id": "Q6", "num": 6}, {"q": "Blank (7)", "options": ["to buy warm clothes and books for children in remote villages", "to pay for a holiday trip for the school's teachers", "buying new computers for the computer room next year", "which the head teacher will keep in a bank for ten years"], "answer": 0, "explain": "Cấu trúc 'be used to do something' chỉ mục đích; tiền bán vé của đêm nhạc từ thiện được dùng 'to buy warm clothes and books for children in remote villages' là hợp nghĩa nhất.", "id": "Q7", "num": 7}, {"q": "Blank (8)", "options": ["who will fly to our city on the morning of the concert", "which most students found too long and boring last year", "written and directed by members of the Literature Club", "because the school has just built a brand-new stage"], "answer": 2, "explain": "Cụm phân từ rút gọn 'written and directed by members of the Literature Club' bổ nghĩa cho 'a short play' (vở kịch do Câu lạc bộ Văn học viết và dàn dựng) — hợp cả ngữ pháp lẫn ngữ cảnh.", "id": "Q8", "num": 8}, {"q": "Blank (9)", "options": ["which can be downloaded free from the school website", "when the concert finishes at half past nine", "whose latest album received very bad reviews last month", "who rose to fame with songs about hometown and family"], "answer": 3, "explain": "Mệnh đề quan hệ 'who rose to fame with songs about hometown and family' bổ nghĩa cho 'a well-known singer' và phù hợp với không khí tích cực của thông báo.", "id": "Q9", "num": 9}, {"q": "Blank (10)", "options": ["which are sold at the school office from Monday", "who want to sit in the front rows with their friends", "where hundreds of guests will gather that evening", "when the ticket office opens early in the morning"], "answer": 1, "explain": "Chỗ trống đứng sau 'students' nên cần mệnh đề quan hệ chỉ người 'who want to sit in the front rows with their friends', nối hợp lí với lời khuyên đặt vé sớm vì số ghế có hạn.", "id": "Q10", "num": 10}]}], "max": 5}, {"key": "read1", "title": "Phần 3 · Đọc hiểu 1", "icon": "📖", "parts": [{"intro": "Đọc bài đọc và trả lời các câu hỏi.", "passage": "[I] For the Tran family in Da Nang, living green is not a short campaign but a daily habit shared by all five members. [II] Every morning, Mrs Tran writes the day's tasks on a small board in the kitchen, and each person chooses a job, from watering the plants to sorting the rubbish. [III] They use cloth bags instead of plastic ones and carry reusable bottles everywhere. [IV] Even Bin, the youngest member at eight, has his own duty: turning off the lights in empty rooms.<br><br>Behind the house, the family keeps a garden where almost nothing is wasted. Vegetable peelings and fallen leaves are put into a wooden box, where they turn into compost for the tomato plants. Rainwater is stored in a jar and used to wash the yard and water the flowers. Mr Tran has put solar panels on the roof, so the family produces part of its own electricity and its monthly bill has fallen by nearly a third.<br><br>The Trans have changed the way they shop and eat. They buy vegetables from a local market instead of imported food, which reduces the carbon released during transport. Meat appears on their table only twice a week, and <b>leftover</b> food is never thrown away but becomes the next day's lunch. As a result, the family spends less money on food than before, yet their meals are healthier and more varied.<br><br>At first, the neighbours were surprised, but many have begun to copy the family's habits. Last month, the Trans helped twelve households on their street build compost boxes and start small gardens. For Mrs Tran, the greatest reward is not the money they save. 'It is the lesson our children are learning,' she says. 'If every family makes small changes, together we can make an enormous difference to our planet.'", "qs": [{"q": "What is the main idea of the passage?", "options": ["The Tran family earns a lot of money by selling vegetables from their garden.", "Solar panels help the Tran family cut their electricity bill by a third.", "Children in green families have to do most of the housework.", "By keeping small green habits every day, the Tran family protects the environment and encourages their neighbours to do the same."], "answer": 3, "explain": "Toàn bài kể các thói quen sống xanh hằng ngày của gia đình họ Trần (đoạn 1–3) và việc thói quen ấy lan sang hàng xóm (đoạn 4), nên ý chính là đáp án D.", "id": "Q11", "num": 11}, {"q": "According to paragraph 1, what is Bin's duty?", "options": ["turning off the lights in empty rooms", "watering the plants in the garden", "sorting the rubbish every morning", "writing the day's tasks on the kitchen board"], "answer": 0, "explain": "Đoạn 1 ghi rõ: 'Even Bin, the youngest member at eight, has his own duty: turning off the lights in empty rooms.'", "id": "Q12", "num": 12}, {"q": "According to paragraph 2, the family's monthly electricity bill has fallen ______.", "options": ["by a half", "by a quarter", "by nearly a third", "by two thirds"], "answer": 2, "explain": "Đoạn 2 nêu: nhờ lắp tấm pin mặt trời, 'its monthly bill has fallen by nearly a third' — hóa đơn điện giảm gần một phần ba.", "id": "Q13", "num": 13}, {"q": "The word '<b>leftover</b>' in paragraph 3 is closest in meaning to ______.", "options": ["freshly cooked", "remaining after a meal", "imported from abroad", "carefully prepared"], "answer": 1, "explain": "'Leftover food' là thức ăn còn thừa sau bữa ăn; bài đọc nói thức ăn thừa không bị vứt đi mà thành bữa trưa hôm sau, nên nghĩa gần nhất là 'remaining after a meal'.", "id": "Q14", "num": 14}, {"q": "The word 'They' in paragraph 3 refers to ______.", "options": ["the Tran family", "local farmers", "the neighbours", "Mrs Tran's children"], "answer": 0, "explain": "Câu trước nói 'The Trans have changed the way they shop and eat', nên 'They buy vegetables from a local market...' chỉ gia đình họ Trần.", "id": "Q15", "num": 15}, {"q": "Which of the following is NOT true according to the passage?", "options": ["The family stores rainwater in a jar to wash the yard and water the flowers.", "Meat appears on the family's table only twice a week.", "The Trans helped twelve households on their street build compost boxes.", "The Tran family grows all of their food in their own garden."], "answer": 3, "explain": "Bài đọc nói gia đình mua rau ở chợ địa phương (đoạn 3) chứ không tự trồng toàn bộ thực phẩm, nên D là thông tin sai. Các ý A, B, C đều có trong bài.", "id": "Q16", "num": 16}, {"q": "According to paragraph 2, what turns into compost in the family's garden?", "options": ["old newspapers and plastic bottles", "vegetable peelings and fallen leaves", "leftover rice and soup", "rainwater and soil"], "answer": 1, "explain": "Đoạn 2 ghi: 'Vegetable peelings and fallen leaves are put into a wooden box, where they turn into compost for the tomato plants.'", "id": "Q17", "num": 17}, {"q": "It can be inferred from the passage that ______.", "options": ["the Tran children are unhappy with their daily duties", "living green is too expensive for most families in Da Nang", "one family's green habits can encourage a whole street to change", "the Trans are planning to sell their compost to neighbours"], "answer": 2, "explain": "Đoạn 4 cho thấy nhiều hàng xóm đã bắt đầu làm theo và 12 hộ được giúp làm thùng ủ phân, suy ra thói quen xanh của một gia đình có thể lan tỏa cả khu phố.", "id": "Q18", "num": 18}, {"q": "Where in paragraph 1 does the following sentence best fit?<br>'This simple board has ended the family's old arguments about who should do which job.'", "options": ["[I]", "[II]", "[III]", "[IV]"], "answer": 2, "explain": "Câu cần chèn nhắc tới 'this simple board' — tấm bảng ấy vừa được giới thiệu ở câu 'Mrs Tran writes the day's tasks on a small board in the kitchen'. Vị trí [III] nằm ngay sau câu đó và trước câu về túi vải, nên câu chèn nối ý mạch lạc nhất ở [III].", "id": "Q19", "num": 19}, {"q": "According to Mrs Tran, what is the greatest reward of living green?", "options": ["saving a large amount of money every month", "winning a city competition for green families", "receiving solar panels free from the city", "teaching her children to protect the planet"], "answer": 3, "explain": "Đoạn 4: 'the greatest reward is not the money they save. It is the lesson our children are learning' — phần thưởng lớn nhất là bài học bảo vệ hành tinh cho các con.", "id": "Q20", "num": 20}]}], "max": 10}, {"key": "read2", "title": "Phần 4 · Đọc hiểu 2", "icon": "📚", "parts": [{"intro": "Đọc bài đọc và trả lời các câu hỏi.", "passage": "Few inventions have changed human life as deeply as the electric light bulb. Before Thomas Edison introduced a <b>practical</b> bulb in 1879, people depended on candles and oil lamps, which were dangerous and gave only weak light. With electric light, the working day no longer ended at sunset: factories could run at night, students could read after dark, and city streets became safer.<br><br>Another invention that shrank the world was the telephone. When Alexander Graham Bell spoke the first words through his device in 1876, few people imagined that one day almost everyone would carry a phone in their pocket. For the first time, people could hear the voice of a loved one hundreds of kilometres away, something earlier generations had considered <b>impossible</b>. Businesses could also make decisions in minutes instead of waiting weeks for letters to arrive.<br><br>The internet, appearing in the late twentieth century, connected these earlier inventions in powerful new ways. A modern smartphone, for example, combines electric light, telephone technology and the internet in a single small device. With it, people can study online, work from home and talk face to face with friends on the other side of the planet. <u>However, this convenience has a price: many people now feel that they can never truly switch off, because messages and news follow them everywhere they go.</u><br><br>Even so, few of us would willingly return to a world without these inventions. They have given ordinary people access to knowledge, light and communication that even kings in the past could not buy. The real challenge is therefore not to invent less, but to use our inventions wisely, so that technology serves human life instead of controlling it.", "qs": [{"q": "The word '<b>impossible</b>' in paragraph 2 is closest in meaning to ______.", "options": ["very difficult", "quite unusual", "hard to believe", "not able to be done"], "answer": 3, "explain": "'Impossible' nghĩa là không thể thực hiện được — 'not able to be done'. Các thế hệ trước cho rằng nghe giọng người thân cách xa hàng trăm km là điều không thể.", "id": "Q21", "num": 21}, {"q": "The word '<b>practical</b>' in paragraph 1 is OPPOSITE in meaning to ______.", "options": ["impractical", "useful", "realistic", "sensible"], "answer": 0, "explain": "'Practical' (thực tế, thiết thực) trái nghĩa với 'impractical' (không thực tế, khó áp dụng vào thực tiễn). Các từ còn lại đều gần nghĩa với 'practical'.", "id": "Q22", "num": 22}, {"q": "The word 'They' in paragraph 4 refers to ______.", "options": ["kings in the past", "ordinary people", "these inventions", "future challenges"], "answer": 2, "explain": "Câu trước nhắc 'these inventions' (bóng đèn, điện thoại, internet); 'They have given ordinary people access to knowledge...' — chính các phát minh đã đem lại điều đó.", "id": "Q23", "num": 23}, {"q": "According to paragraph 1, what happened after electric light appeared?", "options": ["Candles became more popular than before.", "People stopped working during the day.", "City streets became more dangerous at night.", "Factories could operate after dark."], "answer": 3, "explain": "Đoạn 1 ghi: 'factories could run at night, students could read after dark, and city streets became safer' — nhà máy có thể hoạt động sau khi trời tối.", "id": "Q24", "num": 24}, {"q": "According to paragraph 2, the telephone allowed businesses to ______.", "options": ["send letters faster than before", "make decisions quickly without waiting for letters", "employ more workers in their offices", "talk to customers in other countries free of charge"], "answer": 1, "explain": "Đoạn 2: 'Businesses could also make decisions in minutes instead of waiting weeks for letters to arrive' — doanh nghiệp ra quyết định trong vài phút thay vì chờ thư hàng tuần.", "id": "Q25", "num": 25}, {"q": "It can be inferred from the passage that ______.", "options": ["Edison invented the telephone as well as the light bulb", "the internet appeared before the telephone", "each new invention has built on the ones that came before it", "most people today want to give up their smartphones"], "answer": 2, "explain": "Đoạn 3 nói internet kết nối các phát minh trước đó và điện thoại thông minh kết hợp bóng đèn, điện thoại và internet trong một thiết bị — mỗi phát minh mới đều dựa trên phát minh trước.", "id": "Q26", "num": 26}, {"q": "Which of the following is TRUE according to the passage?", "options": ["The first words were spoken through the telephone in 1876.", "Edison introduced the practical light bulb in 1876.", "People could carry phones in their pockets in 1876.", "The internet appeared in the early twentieth century."], "answer": 0, "explain": "Đoạn 2 ghi Bell nói những lời đầu tiên qua điện thoại năm 1876. Bóng đèn là năm 1879, internet xuất hiện cuối thế kỉ 20, nên B, C, D đều sai.", "id": "Q27", "num": 27}, {"q": "Which of the following best paraphrases the underlined sentence in paragraph 3?", "options": ["Modern technology is convenient, so people should never turn off their devices.", "People nowadays enjoy receiving messages and news wherever they go.", "Because devices are so convenient, people no longer need to rest.", "Although modern technology is convenient, people may feel unable to disconnect from constant messages and news."], "answer": 3, "explain": "Câu gạch chân: sự tiện lợi phải trả giá — nhiều người cảm thấy không bao giờ thật sự 'tắt' được vì tin nhắn và tin tức theo họ khắp nơi. Đáp án D diễn đạt đầy đủ cả hai vế này.", "id": "Q28", "num": 28}]}], "max": 8}, {"key": "flyer", "title": "Phần 5 · Flyer", "icon": "📄", "parts": [{"intro": "Đọc tờ rơi (flyer) và trả lời các câu hỏi.", "passage": "🎤 ENGLISH SINGING CONTEST 2026 🎤<br>Show your voice — shine on stage!<br>📅 Date: Saturday, 16 May 2026<br>🕖 Time: 7:00 – 9:30 p.m.<br>📍 Place: Hoa Sen High School Hall<br>Who can join?<br>• All students of Hoa Sen High School, from Grade 10 to Grade 12<br>• Solo singers or groups of 2–5 students<br>Rules:<br>• Each performance must be a song in English and last from 3 to 5 minutes<br>• Contestants must send their lyrics to the organisers before 10 May<br>• Costumes and musical instruments are welcome<br>Prizes:<br>🏆 First prize: 1,000,000 VND and a trophy<br>🥈 Second prize: 500,000 VND<br>🥉 Third prize: 300,000 VND<br>📝 Register at the English teachers' room by 8 May 2026.<br>📞 For more information, call Ms Phuong on 0903 456 789.", "qs": [{"q": "When does the English Singing Contest take place?", "options": ["On Saturday, 16 May 2026", "On Sunday, 10 May 2026", "On Friday, 8 May 2026", "On Saturday, 8 May 2026"], "answer": 0, "explain": "Flyer ghi rõ Date: Saturday, 16 May 2026. Các mốc 8 May và 10 May là hạn đăng kí và hạn nộp lời bài hát, không phải ngày thi.", "id": "Q29", "num": 29}, {"q": "How long can each performance last?", "options": ["from 2 to 4 minutes", "from 3 to 5 minutes", "from 5 to 7 minutes", "exactly 3 minutes"], "answer": 1, "explain": "Mục Rules ghi: 'Each performance must be a song in English and last from 3 to 5 minutes.'", "id": "Q30", "num": 30}, {"q": "What must contestants send to the organisers before 10 May?", "options": ["their costumes", "their musical instruments", "the registration fee", "the lyrics of their song"], "answer": 3, "explain": "Flyer ghi: 'Contestants must send their lyrics to the organisers before 10 May' — thí sinh phải gửi lời bài hát trước ngày 10/5.", "id": "Q31", "num": 31}, {"q": "Who can take part in the contest?", "options": ["Students of Hoa Sen High School only", "Students from all schools in the city", "Only students in Grade 12", "Teachers and students of the school"], "answer": 0, "explain": "Mục 'Who can join?' ghi: 'All students of Hoa Sen High School, from Grade 10 to Grade 12' — chỉ học sinh của trường Hoa Sen.", "id": "Q32", "num": 32}, {"q": "How much money will the winner receive?", "options": ["300,000 VND", "500,000 VND", "1,000,000 VND", "1,500,000 VND"], "answer": 2, "explain": "Mục Prizes ghi giải nhất: 'First prize: 1,000,000 VND and a trophy' — người thắng nhận 1.000.000 đồng cùng cúp.", "id": "Q33", "num": 33}, {"q": "Where should students register for the contest?", "options": ["at the school hall", "at the English teachers' room", "on the school website", "at the school library"], "answer": 1, "explain": "Flyer ghi: 'Register at the English teachers' room by 8 May 2026' — đăng kí tại phòng giáo viên tiếng Anh.", "id": "Q34", "num": 34}]}], "max": 6}, {"key": "leaflet", "title": "Phần 6 · Leaflet", "icon": "📰", "parts": [{"intro": "Đọc tờ gấp (leaflet) và trả lời các câu hỏi.", "passage": "🍲 COMMUNITY KITCHEN — A WARM MEAL FOR EVERYONE 🍲<br>Dear neighbours and friends,<br>The Community Kitchen is a volunteer project in Binh Thanh Ward. Since 2021, our kitchen has served free hot meals to homeless people and poor workers in the area.<br>🕚 Opening hours: Every Tuesday, Thursday and Saturday, from 11:00 a.m. to 1:00 p.m.<br>📍 Address: 25 Le Van Duyet Street, Binh Thanh Ward<br>What we serve:<br>• A hot meal with rice, soup, vegetables and meat or eggs<br>• Free drinking water and fruit<br>• Takeaway boxes for people who cannot stay<br>How you can help:<br>• Volunteer: help us cook, serve meals and wash up (volunteers must be 15 or older)<br>• Donate: rice, vegetables, cooking oil or money — every gift is welcome<br>• Share: tell people in need about our kitchen<br>📞 Contact Mr Tuan on 0912 345 678 to volunteer or donate.<br>Together, we can make sure nobody in our neighbourhood goes hungry.", "qs": [{"q": "Who does the Community Kitchen mainly serve?", "options": ["students of local schools", "patients in the ward hospital", "homeless people and poor workers", "visitors to Binh Thanh Ward"], "answer": 2, "explain": "Leaflet ghi bếp ăn 'has served free hot meals to homeless people and poor workers in the area' — phục vụ người vô gia cư và lao động nghèo.", "id": "Q35", "num": 35}, {"q": "How many days a week is the kitchen open?", "options": ["three days", "two days", "five days", "every day"], "answer": 0, "explain": "Giờ mở cửa: 'Every Tuesday, Thursday and Saturday' — bếp mở 3 ngày mỗi tuần.", "id": "Q36", "num": 36}, {"q": "What can people who cannot stay at the kitchen receive?", "options": ["money to buy food", "takeaway boxes", "free cooking lessons", "a map of the ward"], "answer": 1, "explain": "Mục 'What we serve' có dòng: 'Takeaway boxes for people who cannot stay' — người không ở lại được nhận hộp mang về.", "id": "Q37", "num": 37}, {"q": "How old must volunteers be?", "options": ["at least 15 years old", "at least 12 years old", "at least 18 years old", "over 20 years old"], "answer": 0, "explain": "Leaflet ghi rõ trong mục Volunteer: 'volunteers must be 15 or older' — tình nguyện viên phải từ 15 tuổi trở lên.", "id": "Q38", "num": 38}, {"q": "Which of the following can people donate to the kitchen?", "options": ["old clothes and shoes", "books and notebooks", "used phones", "rice, vegetables and cooking oil"], "answer": 3, "explain": "Mục Donate ghi: 'rice, vegetables, cooking oil or money' — có thể quyên góp gạo, rau củ và dầu ăn.", "id": "Q39", "num": 39}, {"q": "What is the main purpose of the leaflet?", "options": ["To advertise a new restaurant in Binh Thanh Ward", "To introduce the Community Kitchen and ask people to support it", "To teach readers how to cook healthy meals", "To invite people to a cooking competition"], "answer": 1, "explain": "Leaflet giới thiệu bếp ăn cộng đồng và kêu gọi mọi người tình nguyện, quyên góp, chia sẻ thông tin — đúng đáp án B.", "id": "Q40", "num": 40}]}], "max": 6}]};
+var state = {};
+var checkedCount = 0, score = 0;
+var ALLQ = [];
+DATA.sections.forEach(function(s){ s.parts.forEach(function(p){ p.qs.forEach(function(q){ q.sec = s.key; ALLQ.push(q); }); }); });
+
+function speak(text){
+  try{
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = 0.92;
+    var vs = speechSynthesis.getVoices().filter(function(v){return v.lang && v.lang.indexOf('en-GB')===0;});
+    if(vs.length) u.voice = vs[0];
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+var fcI = 0, fcBack = false, fcSeen = {};
+function escFc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function fcBoldEx(ex,w){ var t=escFc(ex); var i=t.toLowerCase().indexOf(String(w).toLowerCase()); if(i>=0) t=t.substring(0,i)+'<b>'+t.substring(i,i+String(w).length)+'</b>'+t.substring(i+String(w).length); return t; }
+function renderFlashcards(){ gfcRender(); }
+function gfcRender(){
+  var c = DATA.flashcards[fcI];
+  var nn = String(fcI+1).padStart(2,'0');
+  var wq = String(c.word).replace(/'/g,"\\'");
+  var eq = String(c.ex).replace(/'/g,"\\'");
+  var hq = String(c.hint || '').replace(/'/g,"\\'");
+  document.getElementById('gfcInner').innerHTML =
+    '<div class="gfc-face gfc-front"><div class="gfc-pic"><img src="img/fc' + nn + '.jpg" alt="" onerror="this.parentNode.style.display=\'none\'"></div>' +
+    '<div class="gfc-clue">❓ ' + escFc(c.hint || '') + '</div>' +
+    '<div class="gfc-btnrow"><button class="giconbtn" title="Listen to the clue" onclick="event.stopPropagation(); speak(\'' + hq + '\')">🔊</button>' +
+    '<button class="giconbtn" style="background:#D97706" title="Flip the card" onclick="event.stopPropagation(); gfcFlip()">🔄</button></div>' +
+    '<div class="gfc-hint">Guess the word — then tap the card to check</div></div>' +
+    '<div class="gfc-face gfc-back"><div class="gfc-word">' + escFc(c.word) + '</div><span class="gfc-pos">' + escFc(c.pos || '') + '</span>' +
+    '<div class="gfc-ipa">' + escFc(c.ipa) + ' <button class="giconbtn" onclick="event.stopPropagation(); speak(\'' + wq + '\')">🔊</button></div>' +
+    '<div class="gfc-vn">' + escFc(c.vn) + '</div>' +
+    '<div class="gfc-def">' + escFc(c.def || '') + '</div>' +
+    '<div class="gfc-ex">' + fcBoldEx(c.ex, c.word) + ' <button class="giconbtn" onclick="event.stopPropagation(); speak(\'' + eq + '\')">🔊</button></div></div>';
+  document.getElementById('gfcCard').classList.toggle('flipped', fcBack);
+  document.getElementById('gfcCount').textContent = 'Card ' + (fcI+1) + ' / ' + DATA.flashcards.length;
+  document.getElementById('gfcBar').style.width = ((fcI+1) / DATA.flashcards.length * 100) + '%';
+}
+function gfcFlip(){ fcBack = !fcBack; if(fcBack) fcSeen[fcI] = 1; document.getElementById('gfcCard').classList.toggle('flipped', fcBack); }
+function gfcMove(d){ fcI = (fcI + d + DATA.flashcards.length) % DATA.flashcards.length; fcBack = false; gfcRender(); }
+document.addEventListener('click', function(e){
+  var b = (e.target && e.target.closest) ? e.target.closest('.speak') : null;
+  if(b){ e.stopPropagation(); speak(DATA.flashcards[+b.getAttribute('data-i')].word); }
+});
+function renderSections(){
+  var h = '';
+  DATA.sections.forEach(function(s){
+    h += '<div class="mission-head"><div class="ic">'+s.icon+'</div><div><h2>'+s.title+'</h2><p>'+s.max+' câu</p></div></div>';
+    s.parts.forEach(function(p){
+      if(p.intro) h += '<p class="part-intro">'+esc(p.intro)+'</p>';
+      if(p.passage) h += '<div class="passage">'+p.passage+'</div>';
+      p.qs.forEach(function(q){
+        h += '<div class="card"><div class="q">Question '+q.num+'. '+q.q+'</div>';
+        h += '<div class="opts">';
+        q.options.forEach(function(op,i){
+          h += '<label id="lab_'+q.id+'_'+i+'"><input type="radio" name="'+q.id+'" value="'+i+'"> '+'ABCD'[i]+'. '+esc(op)+'</label>';
+        });
+        h += '</div>';
+        h += '<button class="btn small blue" onclick="checkQ(\''+q.id+'\')">Check ✓</button>'
+           + '<div class="feedback" id="fb_'+q.id+'"></div>'
+           + '<div class="explain" id="ex_'+q.id+'">💡 '+esc(q.explain)+'</div></div>';
+      });
+    });
+  });
+  document.getElementById('sections').innerHTML = h;
+}
+function checkQ(id){
+  var q = ALLQ.find(function(x){return x.id===id;});
+  var fb = document.getElementById('fb_'+id);
+  var sel = document.querySelector('input[name="'+id+'"]:checked');
+  if(!sel){ fb.className='feedback no'; fb.textContent='Bạn chọn một đáp án trước đã nhé! 🙂'; return; }
+  var chosen = parseInt(sel.value);
+  var isRight = chosen === q.answer;
+  var wasChecked = state[id] && state[id].checked;
+  q.options.forEach(function(_,i){
+    var lab = document.getElementById('lab_'+id+'_'+i);
+    lab.classList.remove('correct','wrong');
+    if(i===q.answer) lab.classList.add('correct');
+    else if(i===chosen) lab.classList.add('wrong');
+  });
+  if(!wasChecked){ checkedCount++; if(isRight) score++; }
+  else if(state[id].right && !isRight){ score--; }
+  else if(!state[id].right && isRight){ score++; }
+  state[id] = { chosen: chosen, checked: true, right: isRight };
+  fb.className = 'feedback ' + (isRight ? 'ok' : 'no');
+  fb.textContent = isRight ? '✓ Đúng rồi! Giỏi lắm! 🎉' : '✗ Chưa đúng — đáp án đúng đã được tô xanh, đọc giải thích bên dưới nhé.';
+  document.getElementById('ex_'+id).style.display = 'block';
+  document.getElementById('progressLine').textContent = 'Đã kiểm tra: ' + checkedCount + ' / 40 câu 📚';
+  if(checkedCount === ALLQ.length) showReport();
+}
+function makeCode(){
+  var s = '';
+  ALLQ.forEach(function(q){
+    var st = state[q.id];
+    if(!st || !st.checked) s += '-';
+    else s += st.chosen;
+  });
+  return 'T10M9-' + s;
+}
+function showReport(){
+  var name = document.getElementById('studentName').value.trim() || 'Học sinh lớp 10';
+  document.getElementById('reportName').textContent = 'Học sinh: ' + name + ' 🌏';
+  document.getElementById('reportScore').textContent = score + ' / 40';
+  var per = '';
+  DATA.sections.forEach(function(s){
+    var sc = 0, tot = 0;
+    s.parts.forEach(function(p){ p.qs.forEach(function(q){ tot++; if(state[q.id] && state[q.id].right) sc++; }); });
+    per += '<span>'+s.title.split('·')[1].trim()+': '+sc+'/'+tot+'</span>';
+  });
+  document.getElementById('reportPer').innerHTML = per;
+  document.getElementById('reportFc').textContent = '🃏 Flashcards: đã lật xem ' + Object.keys(fcSeen).length + ' / 20 thẻ';
+  document.getElementById('reportMsg').textContent =
+    score>=36 ? 'Xuất sắc! Bạn đã sẵn sàng chinh phục đề thi tốt nghiệp rồi! 🏆🌏' :
+    score>=30 ? 'Rất tốt! Bạn nắm chắc phần lớn kiến thức Units 1–5. Xem lại vài câu sai là hoàn hảo! 💪' :
+    score>=20 ? 'Khá tốt! Đọc lại giải thích các câu sai, ôn flashcards thêm một lượt rồi làm lại nhé! 🌈' :
+                 'Đừng nản nhé! Ôn lại từ vựng và ngữ pháp Units 1–5, rồi thử sức lại — bạn sẽ tiến bộ rõ rệt! 🚀';
+  document.getElementById('reportCode').textContent = makeCode();
+  document.getElementById('report').style.display = 'block';
+  document.getElementById('report').scrollIntoView({behavior:'smooth'});
+}
+function startGame(){
+  var name = document.getElementById('studentName').value.trim();
+  if(!name){ alert('Bạn nhập họ tên trước khi bắt đầu nhé!'); return; }
+  document.getElementById('startCard').style.display = 'none';
+  document.getElementById('mainArea').style.display = 'block';
+  window.scrollTo(0,0);
+}
+function restoreGame(){
+  var code = document.getElementById('restoreCode').value.trim().toUpperCase();
+  if(code.indexOf('T10M9-') !== 0){ alert('Mã khôi phục chưa đúng — mã bắt đầu bằng T10M9- nhé!'); return; }
+  var digits = code.substring(6);
+  if(digits.length < ALLQ.length){ alert('Mã khôi phục chưa đủ dài, bạn kiểm tra lại nhé!'); return; }
+  if(!document.getElementById('studentName').value.trim()) document.getElementById('studentName').value = 'Học sinh lớp 10';
+  startGame();
+  ALLQ.forEach(function(q, i){
+    var ch = digits[i];
+    if(ch === '-') return;
+    var v = parseInt(ch);
+    if(isNaN(v)) return;
+    var inp = document.querySelector('input[name="'+q.id+'"][value="'+v+'"]');
+    if(inp){ inp.checked = true; checkQ(q.id); }
+  });
+}
+renderFlashcards();
+renderSections();
+</script>
+</body>
+</html>

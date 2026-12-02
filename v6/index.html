@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Luyện Thi TN THPT — Lớp 10 Dạy Thêm · Version 6 (Units 1–5)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Nunito',sans-serif;background:linear-gradient(180deg,#FDFBF3 0%,#EFF6FF 55%,#FEF3C7 130%);color:#12263A;padding:22px 14px 70px;min-height:100vh}
+  .wrap{max-width:900px;margin:0 auto}
+  header{text-align:center;padding:30px 18px 24px;background:linear-gradient(135deg,#7F1D1D,#B91C1C 45%,#1D4ED8);color:#fff;border-radius:22px;box-shadow:0 14px 30px rgba(127,29,29,.30)}
+  header .badge{display:inline-block;background:#F59E0B;color:#451A03;font-weight:800;padding:5px 16px;border-radius:999px;font-size:13px;letter-spacing:1.2px}
+  header h1{font-family:'Baloo 2',cursive;font-size:clamp(25px,5.2vw,38px);margin:12px 0 6px;line-height:1.18}
+  header p{color:#FDE68A;font-size:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 10px rgba(18,38,58,.08),0 14px 30px rgba(18,38,58,.10);padding:22px;margin-top:18px;border-top:6px solid #1D4ED8}
+  .card.gold{border-top-color:#F59E0B}
+  .card.red{border-top-color:#B91C1C}
+  h2{font-family:'Baloo 2',cursive;font-size:24px;color:#12263A;margin-bottom:6px}
+  .sub{color:#4E6A82;font-size:15.5px;line-height:1.5}
+  input[type=text]{width:100%;padding:13px 15px;font-size:17px;border:2px solid #CFE0DA;border-radius:12px;margin:8px 0 10px;font-family:inherit}
+  input[type=text]:focus{outline:none;border-color:#1D4ED8}
+  .btn{background:#12263A;color:#fff;border:none;padding:13px 30px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 6px 14px rgba(18,38,58,.25)}
+  .btn:hover{background:#1D3A5F}
+  .btn.blue{background:#1D4ED8}.btn.blue:hover{background:#1E40AF}
+  .btn.gold{background:#F59E0B;color:#451A03}.btn.gold:hover{background:#D97706}
+  .btn.small{padding:9px 22px;font-size:15px}
+  .gfc-stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .gfc-progress{width:min(680px,94%);height:10px;background:#E2E8F0;border-radius:999px;overflow:hidden}
+  .gfc-progress>div{height:100%;background:linear-gradient(90deg,#2563EB,#7C3AED);width:5%;transition:width .3s}
+  .gfc-count{font-weight:800;color:#475569;font-size:16px}
+  .gfc-card{width:min(620px,94%);height:min(572px,76dvh);perspective:1200px;cursor:pointer}
+  .gfc-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s}
+  .gfc-card.flipped .gfc-inner{transform:rotateY(180deg)}
+  .gfc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;box-shadow:0 12px 30px rgba(30,58,138,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center;overflow:hidden}
+  .gfc-front{background:linear-gradient(150deg,#FFFFFF,#DBEAFE);border:3px solid #93C5FD;justify-content:flex-start;padding:10px}
+  .gfc-pic{width:min(100%,570px);aspect-ratio:3/2;flex:0 0 auto;border-radius:14px;overflow:hidden;background:#E0E7FF;margin:0 auto 8px}
+  .gfc-pic img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+  .gfc-clue{flex:1;display:flex;align-items:center;justify-content:center;font-size:clamp(18px,2.8vw,25px);font-weight:800;color:#1E3A8A;line-height:1.3;padding:2px 10px}
+  .gfc-btnrow{display:flex;gap:10px;margin-top:2px}
+  .gfc-back{background:linear-gradient(150deg,#FFFFFF,#FEF3C7);border:3px solid #FCD34D;transform:rotateY(180deg);justify-content:flex-start;padding-top:18px;overflow-y:auto}
+  .gfc-back .gfc-word{font-size:clamp(26px,4.6vw,42px)}
+  .gfc-word{font-size:clamp(30px,5.4vw,50px);font-weight:900;color:#1E3A8A;line-height:1.15}
+  .gfc-hint{margin-top:8px;font-size:clamp(14px,2vw,17px);color:#64748B;font-weight:700}
+  .gfc-pos{display:inline-block;background:#7C3AED;color:#fff;font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+  .gfc-ipa{font-size:clamp(19px,3vw,26px);color:#B45309;font-weight:800}
+  .gfc-vn{margin-top:8px;background:#DCFCE7;color:#166534;font-weight:800;font-size:clamp(17px,2.6vw,22px);padding:5px 16px;border-radius:999px}
+  .gfc-def{margin-top:12px;font-size:clamp(16px,2.4vw,20px);color:#1F2937;line-height:1.45}
+  .gfc-ex{margin-top:10px;font-size:clamp(15px,2.2vw,19px);color:#334155;font-style:italic;line-height:1.45}
+  .gfc-ex b{color:#B91C1C;font-style:normal}
+  .giconbtn{width:42px;height:42px;border-radius:50%;border:none;background:#2563EB;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(37,99,235,.35)}
+  .giconbtn:active{transform:scale(.94)}
+  .gfc-nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .gnavbtn{border:none;background:#0F172A;color:#fff;font-weight:800;font-size:17px;padding:11px 22px;border-radius:999px;cursor:pointer}
+  .gnavbtn.flip{background:#D97706}
+  .gfc-pic{width:min(100%,492px)}
+  .mission-head{display:flex;align-items:center;gap:12px;margin-top:34px}
+  .mission-head .ic{font-size:34px;background:#fff;border-radius:50%;width:58px;height:58px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(18,38,58,.15)}
+  .mission-head h2{font-size:25px}
+  .mission-head p{color:#4E6A82;font-size:14.5px;font-weight:700}
+  .part-intro{font-size:16px;font-weight:700;color:#7F1D1D;margin:16px 2px 4px}
+  .q{font-size:17.5px;font-weight:700;line-height:1.5;margin-bottom:6px}
+  .passage{background:#FFFBEB;border-left:5px solid #F59E0B;border-radius:10px;padding:15px 17px;font-size:16.5px;line-height:1.65;margin:12px 0 4px;color:#173F57}
+  .opts label{display:block;padding:11px 15px;border:2px solid #E1E9E6;border-radius:12px;margin:8px 0;cursor:pointer;font-size:16.5px;transition:.15s;background:#FDFEFE;line-height:1.45}
+  .opts label:hover{border-color:#1D4ED8;background:#EFF6FF}
+  .opts input{margin-right:9px;transform:scale(1.2)}
+  .opts label.correct{border-color:#1E9E6A;background:#E7F7EF}
+  .opts label.wrong{border-color:#D64545;background:#FDECEC}
+  .explain{display:none;margin-top:12px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;border-radius:10px;padding:11px 14px;font-size:15.5px;line-height:1.55}
+  .feedback{font-weight:800;margin-top:9px;font-size:16px;min-height:20px}
+  .ok{color:#1E9E6A}.no{color:#D64545}
+  .progress{text-align:center;font-weight:800;color:#7F1D1D;margin-top:22px;font-size:17px}
+  #mainArea{display:none}
+  #report{display:none;text-align:center}
+  #report .score{font-family:'Baloo 2',cursive;font-size:52px;font-weight:800;color:#12263A}
+  .per{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+  .per span{background:#EFF6FF;border:2px solid #BFDBFE;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14.5px}
+  .code{font-family:ui-monospace,monospace;background:#12263A;color:#FDE68A;padding:10px 14px;border-radius:10px;font-size:13.5px;display:inline-block;margin-top:8px;word-break:break-all;max-width:100%}
+  .small{font-size:14px;color:#4E6A82;margin-top:10px;line-height:1.55}
+  footer{text-align:center;margin-top:34px;color:#7C2D12;font-weight:700;font-size:14.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">📚 GLOBAL SUCCESS 10 · UNITS 1–5 📚</span>
+    <h1>GAME LUYỆN THI TN THPT — LỚP 10 DẠY THÊM (VERSION 6)</h1>
+    <p>Dạng đề thi tốt nghiệp THPT 2026 · 20 flashcards + 40 câu · Thời gian gợi ý: 50 phút</p>
+  </header>
+
+  <div class="card" id="startCard">
+    <h2>🎯 Chào bạn!</h2>
+    <p class="sub">Nhập tên của bạn rồi bấm <b>Start</b>. Trước hết, ôn <b>20 flashcards từ vựng</b> (nhìn hình, đoán từ). Sau đó làm <b>mock test 40 câu</b> đúng dạng đề thi tốt nghiệp 2026: <b>Sắp xếp (5) · Điền mệnh đề/cụm từ (5) · Đọc hiểu 1 (10) · Đọc hiểu 2 (8) · Flyer (6) · Leaflet (6)</b>. Mỗi câu có nút <b>Check</b> riêng kèm giải thích tiếng Việt — cứ bình tĩnh làm hết 40 câu nhé!</p>
+    <input type="text" id="studentName" placeholder="Nhập họ tên của bạn...">
+    <button class="btn blue" onclick="startGame()">🚀 Start — Bắt đầu!</button>
+    <p class="small">Có <b>mã khôi phục</b> từ lần làm trước? Dán mã vào ô dưới rồi bấm Restore để làm tiếp đúng chỗ cũ:<br>
+    <input type="text" id="restoreCode" placeholder="Recovery code (T10M6-...)">
+    <button class="btn small gold" onclick="restoreGame()">Restore</button></p>
+  </div>
+
+  <div id="mainArea">
+    <div class="card gold">
+      <h2>🃏 Flashcards — Ôn 20 từ vựng Units 1–5 trước khi thi</h2>
+      <p class="sub">Nhìn hình + đọc gợi ý tiếng Anh để đoán từ — rồi bấm vào thẻ để lật xem đáp án. Bấm 🔊 để nghe phát âm giọng Anh-Anh.</p>
+      <div class="gfc-stage">
+        <div class="gfc-count" id="gfcCount"></div>
+        <div class="gfc-progress"><div id="gfcBar"></div></div>
+        <div class="gfc-card" id="gfcCard" onclick="gfcFlip()"><div class="gfc-inner" id="gfcInner"></div></div>
+        <div class="gfc-nav"><button class="gnavbtn" onclick="gfcMove(-1)">← Prev</button><button class="gnavbtn flip" onclick="gfcFlip()">🔄 Flip</button><button class="gnavbtn" onclick="gfcMove(1)">Next →</button></div>
+      </div>
+    </div>
+
+    <div id="sections"></div>
+
+    <p class="progress" id="progressLine">Đã kiểm tra: 0 / 40 câu 📚</p>
+
+    <div class="card gold" id="report">
+      <h2>🏆 PROGRESS REPORT — THẺ BÁO CÁO ĐIỂM</h2>
+      <p style="font-size:18px;margin-top:4px" id="reportName"></p>
+      <div class="score" id="reportScore"></div>
+      <div class="per" id="reportPer"></div>
+      <p id="reportFc" style="font-size:16.5px;font-weight:800;color:#7C2D12"></p>
+      <p id="reportMsg" style="font-size:16.5px;line-height:1.55"></p>
+      <p class="small">Chụp màn hình báo cáo này gửi cho cô giáo nhé! 📸<br>Mã khôi phục tiến độ (lần sau dán vào ô Restore ở màn hình đầu để làm tiếp):</p>
+      <div class="code" id="reportCode"></div>
+    </div>
+  </div>
+  <footer>✍️ Created by Mrs. Thanh Giang — Giáo viên tiếng Anh, Trường THPT Chuyên Thoại Ngọc Hầu, tỉnh An Giang</footer>
+</div>
+
+<script>
+var DATA = {"flashcards": [{"def": "the person in a family who earns the main income", "ex": "After her father retired, Mai's mother became the breadwinner of the family.", "hint": "In many families, one person works full-time and earns most of the money that pays for food, rent and school fees.", "ipa": "/ˈbredwɪnə(r)/", "pos": "noun", "vn": "người trụ cột, người kiếm tiền chính trong gia đình", "word": "breadwinner"}, {"def": "clothes that need to be washed, or the activity of washing them", "ex": "On Sunday mornings, Nam helps his mother hang the laundry in the garden.", "hint": "The pile of dirty clothes waiting by the washing machine, or the job of washing them on Sunday morning.", "ipa": "/ˈlɔːndri/", "pos": "noun", "vn": "quần áo cần giặt; việc giặt giũ", "word": "laundry"}, {"def": "feeling thankful for something that someone has done for you", "ex": "The children were grateful to the volunteers who gave them warm clothes.", "hint": "How you feel when someone helps you in a difficult moment and you want to say thank you from the bottom of your heart.", "ipa": "/ˈɡreɪtfl/", "pos": "adjective", "vn": "biết ơn", "word": "grateful"}, {"def": "the group of people who watch or listen to a performance", "ex": "The audience stood up and clapped loudly at the end of the play.", "hint": "All the people sitting in the hall, watching a concert and clapping at the end of each song.", "ipa": "/ˈɔːdiəns/", "pos": "noun", "vn": "khán giả", "word": "audience"}, {"def": "an act of presenting music, dance or drama in front of an audience", "ex": "Her piano performance at the school festival won first prize.", "hint": "What the school band gives on stage when they play three songs in front of hundreds of students.", "ipa": "/pəˈfɔːməns/", "pos": "noun", "vn": "buổi biểu diễn, màn trình diễn", "word": "performance"}, {"def": "having a natural ability to do something very well", "ex": "The school choir is full of talented singers from different classes.", "hint": "Describes a young singer who can learn a difficult song after hearing it only once.", "ipa": "/ˈtæləntɪd/", "pos": "adjective", "vn": "có tài năng, có năng khiếu", "word": "talented"}, {"def": "an organisation that gives money, food or help to people in need", "ex": "Students donated their old books to a local charity.", "hint": "Organisations like this collect money and used clothes to help poor children and old people who have very little.", "ipa": "/ˈtʃærəti/", "pos": "noun", "vn": "việc từ thiện; tổ chức từ thiện", "word": "charity"}, {"def": "having no home to live in", "ex": "After the storm, many homeless families stayed at the village school.", "hint": "Describes people who have lost their houses in a flood and must sleep in a school hall or a tent.", "ipa": "/ˈhəʊmləs/", "pos": "adjective", "vn": "vô gia cư, không có nhà ở", "word": "homeless"}, {"def": "a person who offers to do something without being paid", "ex": "Every volunteer at the clean-up day received a pair of gloves and a hat.", "hint": "Someone who spends weekends teaching poor children for free, without receiving any salary at all.", "ipa": "/ˌvɒlənˈtɪə(r)/", "pos": "noun", "vn": "tình nguyện viên", "word": "volunteer"}, {"def": "all the people who live in a particular area or share the same interests", "ex": "The whole community worked together to rebuild the village bridge.", "hint": "All the families, shops and schools in your neighbourhood, seen together as one big group.", "ipa": "/kəˈmjuːnəti/", "pos": "noun", "vn": "cộng đồng", "word": "community"}, {"def": "an advantage or a good effect that something gives", "ex": "One benefit of cycling to school is that it costs nothing.", "hint": "The good result you get from something — for example, better health when you ride a bicycle to school every day.", "ipa": "/ˈbenɪfɪt/", "pos": "noun", "vn": "lợi ích", "word": "benefit"}, {"def": "a new thing or idea that someone creates for the first time", "ex": "The telephone is one of the most useful inventions of all time.", "hint": "The light bulb and the telephone were both this: things that nobody in the world had ever made before.", "ipa": "/ɪnˈvenʃn/", "pos": "noun", "vn": "phát minh, sáng chế", "word": "invention"}, {"def": "a machine or tool made for a particular purpose", "ex": "This device can translate a sentence in less than a second.", "hint": "A small machine you hold in your hand, like a phone or a remote control, made to do one special job.", "ipa": "/dɪˈvaɪs/", "pos": "noun", "vn": "thiết bị, dụng cụ", "word": "device"}, {"def": "useful because it saves time or makes life easier", "ex": "Online shopping is convenient because you can buy things from home.", "hint": "Describes a small shop right next to your house, where you can buy milk in two minutes without travelling far.", "ipa": "/kənˈviːniənt/", "pos": "adjective", "vn": "tiện lợi, thuận tiện", "word": "convenient"}, {"def": "damage caused to air, water or land by harmful substances", "ex": "Air pollution in big cities is getting worse every year.", "hint": "What happens when smoke from factories and plastic in rivers make the air and water dirty and dangerous.", "ipa": "/pəˈluːʃn/", "pos": "noun", "vn": "sự ô nhiễm", "word": "pollution"}, {"def": "to keep someone or something safe from harm", "ex": "We should protect forests because they give us clean air.", "hint": "What a helmet does for your head, or what trees do for the soil on a rainy hillside.", "ipa": "/prəˈtekt/", "pos": "verb", "vn": "bảo vệ", "word": "protect"}, {"def": "a person who sings, especially as a job", "ex": "The young singer performed a famous folk song at the festival.", "hint": "A person whose job is to make music with their voice, on a stage or in a recording studio.", "ipa": "/ˈsɪŋə(r)/", "pos": "noun", "vn": "ca sĩ", "word": "singer"}, {"def": "a musical instrument with six strings that you play with your fingers", "ex": "Nam is learning to play the guitar in the school music club.", "hint": "A musical instrument with six strings that you hold in your arms and play with your fingers.", "ipa": "/ɡɪˈtɑː(r)/", "pos": "noun", "vn": "đàn ghi-ta", "word": "guitar"}, {"def": "relating to the countryside, not the city", "ex": "Many children in rural areas walk a long way to school.", "hint": "Describes villages with rice fields, small roads and very few tall buildings.", "ipa": "/ˈrʊərəl/", "pos": "adjective", "vn": "thuộc nông thôn, miền quê", "word": "rural"}, {"def": "happy to give more money, help or time than is usual or necessary", "ex": "A generous businessman donated computers to our school library.", "hint": "Describes a neighbour who gives away most of his garden vegetables to poor families without asking for anything back.", "ipa": "/ˈdʒenərəs/", "pos": "adjective", "vn": "hào phóng, rộng lượng", "word": "generous"}], "sections": [{"icon": "🔀", "key": "arr", "parts": [{"intro": "Sắp xếp các câu sau thành một đoạn hội thoại / đoạn văn có nghĩa. (Các câu được in KHÔNG theo thứ tự đúng.)", "passage": null, "qs": [{"answer": 2, "explain": "Mẹ mở đầu về việc tổng vệ sinh thứ Bảy trước khi ông bà đến (c) → Tuan nhận hút bụi và lau nhà (b) → Mẹ cảm ơn, phân công em gái giặt đồ và mẹ dọn bếp (e) → Tuan hỏi về bố (d) → Mẹ trả lời bố rửa xe, dọn vườn (a).", "options": ["b – c – e – d – a", "c – e – b – d – a", "c – b – e – d – a", "c – b – d – e – a"], "q": "Put the sentences in the correct order to make a meaningful <b>conversation</b>.<br>a. Mum: He'll wash the car and tidy the garden. If we start at eight, we'll finish before lunch.<br>b. Tuan: I'll vacuum the living room and mop the floor, Mum.<br>c. Mum: Saturday is coming, Tuan. The house needs a big clean before your grandparents visit.<br>d. Tuan: What about Dad? He is free in the morning, isn't he?<br>e. Mum: Thank you. Your sister will do the laundry, and I'll clean the kitchen.", "id": "Q1", "num": 1}, {"answer": 0, "explain": "Ha giới thiệu kế hoạch trồng 100 cây ven sông (b) → Khoa hỏi cần bao nhiêu tình nguyện viên (c) → Ha đáp ít nhất 40 người, mỗi đội 5 người trồng 10 cây (e) → Khoa nhận thiết kế áp phích kêu gọi (a) → Ha dặn nhắc mọi người mang găng tay và chai nước (d).", "options": ["b – c – e – a – d", "b – e – c – a – d", "c – b – e – a – d", "b – c – a – e – d"], "q": "Put the sentences in the correct order to make a meaningful <b>conversation</b>.<br>a. Khoa: I'll design a poster to call for volunteers from other classes.<br>b. Ha: Our Environment Club plans to plant 100 trees along the river next month.<br>c. Khoa: That's a big job. How many volunteers do we need?<br>d. Ha: Great. And remember to ask everyone to bring their own gloves and water bottles.<br>e. Ha: At least forty. Each team of five will plant ten trees in the morning.", "id": "Q2", "num": 2}, {"answer": 3, "explain": "Câu chủ đề giới thiệu bảng phân công việc nhà trên tường bếp (d) → giải thích cách ghi tên cạnh công việc (c) → ví dụ việc nhẹ cho trẻ nhỏ: tưới cây, cho mèo ăn (e) → việc nặng hơn cho trẻ lớn (a) → kết luận: phân công rõ ràng, công bằng nên không cần nhắc (b).", "options": ["d – e – c – a – b", "c – d – e – a – b", "d – c – a – e – b", "d – c – e – a – b"], "q": "Put the sentences in the correct order to make a meaningful <b>paragraph</b>.<br>a. Older children can take on heavier tasks such as cooking dinner twice a week or washing the family car.<br>b. Because the duties are clear and fair, everyone does their part without being reminded.<br>c. On the chart, each member's name is written next to the jobs they are responsible for during the week.<br>d. Many families find that a simple chore chart on the kitchen wall can end daily arguments about housework.<br>e. A younger child, for example, may be in charge of watering the plants and feeding the cat.", "id": "Q3", "num": 3}, {"answer": 1, "explain": "Vy khoe lớp thu được hơn 200 chai nhựa (b) → An hỏi CLB Môi trường sẽ làm gì với chúng (e) → Vy đáp bán cho công ty tái chế, tiền mua sách cho thư viện (a) → An hứa vận động lớp mình giữ lại chai (c) → Vy cảm ơn và kết luận (d).", "options": ["b – a – e – c – d", "b – e – a – c – d", "e – b – a – c – d", "b – e – c – a – d"], "q": "Put the sentences in the correct order to make a meaningful <b>conversation</b>.<br>a. Vy: They'll be sold to a recycling company, and the money will buy books for the school library.<br>b. Vy: Our class collected over 200 plastic bottles this week, An.<br>c. An: That's a great idea. I'll tell my class to keep their bottles instead of throwing them away.<br>d. Vy: Thanks. If every class joins, our school will be much cleaner by the end of term.<br>e. An: Amazing! What will the Environment Club do with them?", "id": "Q4", "num": 4}, {"answer": 2, "explain": "Dung thấy mẹ mệt nên đề nghị nấu bữa tối (c) → Mẹ hỏi con có nấu được món gì ngoài mì gói không (e) → Dung kể đã học nấu canh cà chua trứng và cơm chiên qua video (b) → Mẹ chỉ chỗ để gạo và trứng (a) → Dung hứa 30 phút nữa sẽ có cơm (d).", "options": ["c – b – e – a – d", "e – c – b – a – d", "c – e – b – a – d", "c – e – a – b – d"], "q": "Put the sentences in the correct order to make a meaningful <b>conversation</b>.<br>a. Mum: Wonderful. The rice is in the cupboard, and the eggs are in the fridge.<br>b. Dung: I learned to make tomato and egg soup and fried rice from a video last week.<br>c. Dung: Mum, you look tired after work. Let me cook dinner tonight.<br>d. Dung: Great. Dinner will be ready in thirty minutes, so you can rest now.<br>e. Mum: That's very kind of you. Can you make anything besides instant noodles?", "id": "Q5", "num": 5}]}], "title": "Phần 1 · Sắp xếp câu", "max": 5}, {"icon": "🧩", "key": "cloze", "parts": [{"intro": "Đọc đoạn văn và chọn mệnh đề / cụm từ đúng để điền vào chỗ trống.", "passage": "ANNOUNCEMENT: CHARITY RUN AT TRAN PHU HIGH SCHOOL<br>Tran Phu High School is proud to announce its first Charity Run, (6) ______. The five-kilometre route around Hoa Binh Park is suitable for students of all ages, including those (7) ______. Every participant will receive a green T-shirt, a bottle of water and a certificate (8) ______. All the money collected from registration fees will be used (9) ______. Students who wish to join should sign up at the school office before Friday, 15 May, (10) ______. Teachers and parents are also welcome to run or to cheer along the route. Please wear sports shoes, bring a hat and arrive at the school gate at 5:30 a.m. for the warm-up. The three fastest runners in each grade will receive medals at the closing ceremony.", "qs": [{"answer": 1, "explain": "Sau dấu phẩy cần mệnh đề quan hệ bổ sung thông tin cho 'Charity Run': cuộc chạy diễn ra sáng Chủ nhật 24/5 để gây quỹ cho học sinh nghèo — khớp mục đích từ thiện của toàn thông báo.", "options": ["which the city council decided to cancel because of heavy rain", "which will take place on Sunday morning, 24 May, to raise money for poor students", "although most students prefer staying at home at weekends", "where professional athletes train for national competitions"], "q": "Blank (6)", "id": "Q6", "num": 6}, {"answer": 3, "explain": "'including those who have never taken part in a running event before' — tuyến đường phù hợp với mọi học sinh, kể cả người chưa từng tham gia chạy; các phương án khác sai nghĩa hoặc sai cấu trúc sau 'those'.", "options": ["who won medals at the closing ceremony last year", "whose parents work as professional runners", "because the route is too difficult for beginners", "who have never taken part in a running event before"], "q": "Blank (7)", "id": "Q7", "num": 7}, {"answer": 0, "explain": "'a certificate signed by the headteacher himself' — giấy chứng nhận do chính hiệu trưởng kí là chi tiết hợp lí; chứng nhận không phải trả lại và cũng không in tuyến đường chạy.", "options": ["signed by the headteacher himself", "which must be returned to the school office after the run", "although they may not finish the race", "where the route around the park is printed in green"], "q": "Blank (8)", "id": "Q8", "num": 8}, {"answer": 2, "explain": "Cụm 'to buy books and warm clothes for children in mountainous areas' nêu đúng mục đích từ thiện: tiền lệ phí dùng mua sách và quần áo ấm cho trẻ em miền núi.", "options": ["because the school needs a new gate and a car park", "which students can spend on snacks after the run", "to buy books and warm clothes for children in mountainous areas", "although the registration fees are very small this year"], "q": "Blank (9)", "id": "Q9", "num": 9}, {"answer": 1, "explain": "Sau hạn đăng kí 15/5, 'the list of runners will be sent to the Youth Union' (danh sách được gửi cho Đoàn trường) là diễn biến tiếp nối hợp lí; các phương án khác mâu thuẫn với nội dung thông báo.", "options": ["so the run can be cancelled if it rains", "when the list of runners will be sent to the Youth Union", "which is the day of the closing ceremony", "although late registration is always accepted"], "q": "Blank (10)", "id": "Q10", "num": 10}]}], "title": "Phần 2 · Điền mệnh đề / cụm từ", "max": 5}, {"icon": "📖", "key": "read1", "parts": [{"intro": "Đọc bài đọc và trả lời các câu hỏi.", "passage": "[I] For many teenagers, housework is something only their parents do. They come home from school, drop their bags by the door and wait for dinner to appear on the table. Yet a growing number of families are changing this picture: parents now ask their teenage children to cook simple meals, wash their own clothes and keep their rooms tidy — not as a punishment, but as an important part of growing up. [II] There are good reasons for this change. Basic household tasks teach teenagers to manage their time and take care of themselves. A sixteen-year-old who can cook rice, iron a shirt and clean a bathroom will feel far more confident when living in a university dormitory. Teenagers who help at home also learn the value of money, because <b>they</b> begin to understand how much time and effort a clean house and a hot meal really cost. These everyday skills are <b>essential</b> for independent adult life. [III] Not everyone agrees, however. Some parents worry that chores will steal time from homework and exam preparation, especially in the final years of high school. Others feel guilty about asking a tired child to work after a long school day. Experts reply that balance is the key: thirty minutes of housework a day will not damage a student's grades, but it can prevent the helplessness many young people feel when they first live away from home. [IV] The lesson is simple. Housework is not only about keeping a house clean; it is also a quiet classroom where teenagers learn responsibility, patience and respect for other people's work. Families that share the dishes today are giving their children something no textbook can offer: the confidence to run a home of their own tomorrow.", "qs": [{"answer": 3, "explain": "Toàn bài khẳng định việc nhờ thanh thiếu niên phụ giúp việc nhà giúp các em học kĩ năng sống thiết yếu và tính tự lập (đoạn 2 và câu kết đoạn 4).", "options": ["Teenagers should be paid by their parents for every chore they complete.", "Parents should do all the housework so that teenagers can focus only on exams.", "Housework is the main cause of arguments between parents and teenagers.", "Asking teenagers to help with housework teaches them essential life skills and independence."], "q": "What is the main idea of the passage?", "id": "Q11", "num": 11}, {"answer": 1, "explain": "Đoạn 1 nêu rõ: cha mẹ nhờ con 'cook simple meals, wash their own clothes and keep their rooms tidy'.", "options": ["To come home earlier and drop their bags by the door.", "To cook simple meals, wash their own clothes and keep their rooms tidy.", "To punish their younger brothers and sisters at home.", "To prepare dinner for the whole neighbourhood."], "q": "According to paragraph 1, what are parents in a growing number of families asking their teenage children to do?", "id": "Q12", "num": 12}, {"answer": 2, "explain": "Đoạn 3 nói rõ 'thirty minutes of housework a day will not damage a student's grades' — phương án C trái ngược hẳn với thông tin trong bài.", "options": ["Some parents worry that chores may take time away from homework.", "Experts believe that balance between study and housework is important.", "Thirty minutes of housework a day will seriously damage a student's grades.", "Doing housework can help teenagers feel more confident in a dormitory."], "q": "Which of the following is NOT true according to the passage?", "id": "Q13", "num": 13}, {"answer": 0, "explain": "'Essential' = thiết yếu, vô cùng cần thiết; từ đồng nghĩa đúng là 'necessary'.", "options": ["necessary", "expensive", "ordinary", "difficult"], "q": "The word '<b>essential</b>' in paragraph 2 is closest in meaning to ______.", "id": "Q14", "num": 14}, {"answer": 3, "explain": "Câu 'Teenagers who help at home also learn the value of money, because they begin to understand...' — 'they' thay thế cho 'teenagers'.", "options": ["parents", "household tasks", "grades", "teenagers"], "q": "The word '<b>they</b>' in paragraph 2 refers to ______.", "id": "Q15", "num": 15}, {"answer": 2, "explain": "Đoạn 3: 'Others feel guilty about asking a tired child to work after a long school day' — họ áy náy vì con đã mệt sau một ngày học dài.", "options": ["Because their children always refuse to help at home.", "Because housework is too dangerous for teenagers.", "Because their children are already tired after a long school day.", "Because experts have criticised them in public."], "q": "According to paragraph 3, why do some parents feel guilty about asking their children to do chores?", "id": "Q16", "num": 16}, {"answer": 1, "explain": "Đoạn 3 nói việc nhà giúp tránh 'the helplessness many young people feel when they first live away from home' — suy ra người chưa từng làm việc nhà dễ lúng túng khi bắt đầu sống tự lập.", "options": ["Teenagers who do housework always get higher grades than others.", "Young people who never do chores at home may struggle when they first live independently.", "Parents ask teenagers to do housework mainly to save money on servants.", "University dormitories require students to pass a cooking test."], "q": "What can be inferred from the passage?", "id": "Q17", "num": 17}, {"answer": 0, "explain": "Tựa đề lấy từ hình ảnh ở đoạn 4 — việc nhà là 'a quiet classroom' dạy thanh thiếu niên trách nhiệm, kiên nhẫn và tự lập — bao quát đúng chủ đề toàn bài.", "options": ["Housework: A Quiet Classroom for Teenagers", "Why Teenagers Hate Helping Their Parents", "How to Keep a House Clean in Thirty Minutes", "The History of the University Dormitory"], "q": "Which of the following is the best title for the passage?", "id": "Q18", "num": 18}, {"answer": 2, "explain": "Câu chèn mang ý đối lập 'tuy nhiên, không phải phụ huynh nào cũng hoan nghênh sự thay đổi này' — chỉ hợp ở đầu đoạn 3 [III], nơi bài chuyển sang trình bày những lo ngại của phụ huynh.", "options": ["[I]", "[II]", "[III]", "[IV]"], "q": "Where in the passage does the following sentence best fit? 'Not all parents, however, welcome this change.'", "id": "Q19", "num": 19}, {"answer": 3, "explain": "Đoạn 4: việc chia sẻ việc nhà cho trẻ 'something no textbook can offer: the confidence to run a home of their own tomorrow' — sự tự tin để tự lo liệu một mái nhà riêng sau này.", "options": ["A cleaner and tidier house every day.", "More time to talk with their parents.", "Responsibility, patience and respect for other people's work.", "The confidence to run a home of their own in the future."], "q": "According to paragraph 4, what does sharing housework give children that no textbook can offer?", "id": "Q20", "num": 20}]}], "title": "Phần 3 · Đọc hiểu 1", "max": 10}, {"icon": "📚", "key": "read2", "parts": [{"intro": "Đọc bài đọc và trả lời các câu hỏi.", "passage": "In the mountainous commune of Chieng Ban in Son La Province, clean water used to be a daily worry. During the rainy season, the stream supplying the village turned brown with mud, and families had to boil water several times before drinking it. The problem became personal for sixteen-year-old Nguyen Thao Linh when her younger brother was taken to hospital with a serious stomach infection. 'I kept asking myself why my family still could not drink a glass of water safely,' she recalls.<br>Paragraph 2: Linh began reading about water treatment and, with her physics teacher's help, designed a <b>portable</b> filter that villagers could build themselves. The device, which she named Aqua Mini, pushes water through three layers of gravel, sand and activated charcoal inside a plastic drum, and a small solar-powered lamp then kills the remaining germs. When the layers become dirty, families can wash or replace <b>them</b> at almost no cost. Tests by the district health centre showed that the filtered water met national safety standards, and the whole system costs less than 300,000 dong.<br>Paragraph 3: Within six months, more than 120 households in Chieng Ban were using Aqua Mini, including families whose wells had once been badly <b>contaminated</b> after floods. <u>What makes Linh's invention special is not its price, but the fact that the people who use it can also build and repair it themselves.</u> Linh has run three free workshops to teach villagers how to assemble the filter. Last month, her project won first prize at the provincial science contest, and a company in Hanoi has offered to produce the device for other mountainous provinces.", "qs": [{"answer": 0, "explain": "'Portable' = xách tay, dễ mang theo, di chuyển được; bộ lọc được thiết kế để dân làng tự lắp đặt và mang đi.", "options": ["easy to carry and move", "expensive and modern", "fixed in one place", "difficult to repair"], "q": "The word '<b>portable</b>' in paragraph 2 is closest in meaning to ______.", "id": "Q21", "num": 21}, {"answer": 2, "explain": "'Contaminated' = bị ô nhiễm, nhiễm bẩn; trái nghĩa là 'pure' = tinh khiết, sạch.", "options": ["polluted", "dangerous", "pure", "muddy"], "q": "The word '<b>contaminated</b>' in paragraph 3 is OPPOSITE in meaning to ______.", "id": "Q22", "num": 22}, {"answer": 1, "explain": "Câu 'When the layers become dirty, families can wash or replace them' — 'them' thay cho các lớp sỏi, cát và than hoạt tính của bộ lọc.", "options": ["the germs", "the layers of gravel, sand and charcoal", "the families", "national safety standards"], "q": "The word '<b>them</b>' in paragraph 2 refers to ______.", "id": "Q23", "num": 23}, {"answer": 3, "explain": "Đoạn 2 ghi rõ: 'a small solar-powered lamp then kills the remaining germs' — chiếc đèn năng lượng mặt trời diệt vi khuẩn còn sót lại trong nước.", "options": ["It pushes water through the three layers.", "It shows whether the water meets safety standards.", "It helps families wash the dirty layers.", "It kills the germs that remain in the water."], "q": "According to paragraph 2, what does the solar-powered lamp in Aqua Mini do?", "id": "Q24", "num": 24}, {"answer": 0, "explain": "Đoạn 1 nói em trai Linh nhập viện vì nhiễm trùng dạ dày nghiêm trọng (stomach infection), không phải vì gãy chân.", "options": ["Linh's younger brother was taken to hospital because of a broken leg.", "More than 120 households were using Aqua Mini within six months.", "Linh ran free workshops to teach villagers to assemble the filter.", "A company in Hanoi offered to produce the device for other provinces."], "q": "Which of the following is NOT true according to the passage?", "id": "Q25", "num": 25}, {"answer": 1, "explain": "Người dân có thể tự chế tạo và sửa chữa bộ lọc (câu gạch chân đoạn 3), lại được Linh hướng dẫn qua ba buổi tập huấn miễn phí — họ không phụ thuộc vào kĩ thuật viên bên ngoài.", "options": ["They refused to use the filter because it was too modern.", "They can maintain the device without depending on outside technicians.", "They bought the device from a company in Hanoi.", "They no longer need to worry about floods in the rainy season."], "q": "What can be inferred about the villagers in Chieng Ban?", "id": "Q26", "num": 26}, {"answer": 3, "explain": "Đoạn 1 trình bày vấn đề nước uống không an toàn ở xã Chieng Ban và sự việc em trai nhập viện khiến Linh quyết tâm tìm giải pháp.", "options": ["How Linh designed her water filter with her teacher's help.", "Why a company in Hanoi decided to produce Aqua Mini.", "How the district health centre tested the filtered water.", "The unsafe drinking water in Linh's commune and the event that pushed her to act."], "q": "What is the main idea of paragraph 1?", "id": "Q27", "num": 27}, {"answer": 2, "explain": "Câu gạch chân: điều đặc biệt của phát minh không nằm ở giá rẻ mà ở chỗ người dùng tự chế tạo và sửa chữa được — phương án C diễn đạt đúng và đủ ý này.", "options": ["Linh's invention is special mainly because it is very cheap to produce.", "Only the people who build the filter are allowed to use and repair it.", "The invention is valuable because its users can make and fix it on their own, not simply because it is cheap.", "Villagers find the price of the device more important than its design."], "q": "Which of the following best paraphrases the underlined sentence in paragraph 3?", "id": "Q28", "num": 28}]}], "title": "Phần 4 · Đọc hiểu 2", "max": 8}, {"icon": "📄", "key": "flyer", "parts": [{"intro": "Đọc tờ rơi (flyer) và trả lời các câu hỏi.", "passage": "🎵 SCHOOL MUSIC NIGHT — MELODIES OF YOUTH 🎵<br>An evening of songs, dance and friendship!<br>📅 Date: Friday, 19 December<br>🕖 Time: 6:30 – 9:30 p.m.<br>📍 Place: Tran Phu High School Hall<br>On the programme:<br>• The school choir — a medley of Vietnamese folk songs<br>• Class 10A1 — modern dance 'Youthful Energy'<br>• Guest singer Hoang Yen — two famous pop songs<br>• The Guitar Club — acoustic performances during the break<br>🎟️ Tickets: 20,000 VND for adults; students of our school enter FREE with a student card.<br>All ticket money will go to the 'Warm Books' fund to buy storybooks for children in rural areas.<br>📞 Book your seats at the school office or call 0903 456 789 before 15 December.<br>⚠️ Please arrive 15 minutes early and keep your mobile phone on silent during the performances.", "qs": [{"answer": 1, "explain": "Flyer ghi Time: 6:30 – 9:30 p.m. nên đêm nhạc kết thúc lúc 9:30 tối.", "options": ["6:30 p.m.", "9:30 p.m.", "15 December", "19 December"], "q": "What time does the School Music Night end?", "id": "Q29", "num": 29}, {"answer": 0, "explain": "Flyer ghi: 'students of our school enter FREE with a student card' — học sinh của trường được vào cửa miễn phí khi có thẻ học sinh.", "options": ["Nothing — entry is free with a student card.", "20,000 VND", "10,000 VND", "15,000 VND"], "q": "How much does a student of Tran Phu High School pay for a ticket?", "id": "Q30", "num": 30}, {"answer": 3, "explain": "Flyer ghi CLB Guitar có 'acoustic performances during the break' — biểu diễn acoustic trong giờ giải lao.", "options": ["Sing a medley of Vietnamese folk songs.", "Perform a modern dance.", "Sell tickets at the school gate.", "Play acoustic music during the break."], "q": "Which of the following will the Guitar Club do at the event?", "id": "Q31", "num": 31}, {"answer": 2, "explain": "Flyer: toàn bộ tiền vé vào quỹ 'Warm Books' để mua truyện cho trẻ em vùng nông thôn.", "options": ["repair the school hall", "pay the guest singer", "buy storybooks for children in rural areas", "buy new guitars for the Guitar Club"], "q": "The money from ticket sales will be used to ______.", "id": "Q32", "num": 32}, {"answer": 1, "explain": "Flyer không hề nhắc việc giảm nửa giá vé sau ngày 15/12; ba ý còn lại đều có trong flyer: giữ điện thoại im lặng, hợp xướng hát dân ca, đặt chỗ tại văn phòng trường.", "options": ["Audience members should keep their phones on silent.", "Students can buy tickets at half price after 15 December.", "The school choir will sing Vietnamese folk songs.", "Seats can be booked at the school office."], "q": "Which of the following is NOT mentioned in the flyer?", "id": "Q33", "num": 33}, {"answer": 0, "explain": "Flyer giới thiệu Đêm nhạc của trường kèm thời gian, địa điểm, chương trình và cách đặt chỗ — mục đích chính là mời mọi người tới tham dự sự kiện.", "options": ["To invite people to a school music event and provide its details.", "To advertise storybooks for rural children.", "To recruit new members for the Guitar Club.", "To announce the results of a singing contest."], "q": "What is the main purpose of the flyer?", "id": "Q34", "num": 34}]}], "title": "Phần 5 · Flyer", "max": 6}, {"icon": "📰", "key": "leaflet", "parts": [{"intro": "Đọc tờ gấp (leaflet) và trả lời các câu hỏi.", "passage": "💡 SAVE ENERGY AT HOME — SMALL ACTIONS, BIG SAVINGS 💡<br>Dear families,<br>Do you know that an average family can waste up to 30% of its electricity without noticing? Follow these simple tips from the Green Living Project and cut your bill while protecting the planet.<br>🌞 Use daylight wisely: Open the curtains in the morning and switch off lights in empty rooms.<br>🔌 Unplug devices: TVs, chargers and computers still use electricity on standby. Unplug them when they are not in use.<br>❄️ Set your air conditioner at 26°C or higher: Every degree lower can raise your bill by about 5%.<br>👕 Wash smart: Run the washing machine with a full load and dry clothes in the sun instead of using a dryer.<br>💧 Save water too: A five-minute shower uses about 45 litres less water than a bath.<br>🏆 JOIN THE 'GREEN FAMILY' CHALLENGE!<br>Families who cut their electricity use by at least 15% in three months will receive a 'Green Family' certificate and a free LED light bulb set.<br>📞 Register at the Ward People's Committee office or call 0912 345 678 before 30 June.", "qs": [{"answer": 3, "explain": "Leaflet mở đầu: một gia đình trung bình có thể lãng phí 'up to 30%' lượng điện mà không hề nhận ra.", "options": ["About 5%", "About 15%", "About 45%", "Up to 30%"], "q": "According to the leaflet, how much of its electricity can an average family waste without noticing?", "id": "Q35", "num": 35}, {"answer": 0, "explain": "Leaflet ghi rõ các thiết bị 'still use electricity on standby' — vẫn tiêu thụ điện ở chế độ chờ nên cần rút phích cắm khi không dùng.", "options": ["Because these devices still use electricity on standby.", "Because they may damage the curtains.", "Because they use too much water.", "Because they make the rooms too bright."], "q": "Why should people unplug TVs and chargers when they are not in use?", "id": "Q36", "num": 36}, {"answer": 1, "explain": "Leaflet khuyên đặt máy lạnh 'at 26°C or higher' — từ 26°C trở lên để tiết kiệm điện.", "options": ["20°C or lower", "26°C or higher", "Exactly 30°C", "45°C"], "q": "What temperature does the leaflet advise people to set their air conditioner at?", "id": "Q37", "num": 37}, {"answer": 2, "explain": "Leaflet: 'A five-minute shower uses about 45 litres less water than a bath' — tắm vòi sen 5 phút tiết kiệm khoảng 45 lít nước so với tắm bồn.", "options": ["About 15 litres", "About 30 litres", "About 45 litres", "About 50 litres"], "q": "How much water can a five-minute shower save compared with a bath?", "id": "Q38", "num": 38}, {"answer": 0, "explain": "Phần thử thách 'Green Family': gia đình giảm ít nhất 15% lượng điện trong ba tháng sẽ nhận giấy chứng nhận và một bộ bóng đèn LED miễn phí.", "options": ["A 'Green Family' certificate and a free LED light bulb set.", "A free air conditioner.", "A 30% discount on their next electricity bill.", "A new washing machine."], "q": "What will families receive if they cut their electricity use by at least 15% in three months?", "id": "Q39", "num": 39}, {"answer": 3, "explain": "Toàn bộ leaflet đưa ra các mẹo thiết thực về ánh sáng, phích cắm, máy lạnh, giặt giũ và nước — mục đích là hướng dẫn các gia đình tiết kiệm năng lượng tại nhà.", "options": ["To sell LED light bulbs to local families.", "To announce a meeting at the Ward People's Committee office.", "To compare showers with baths in modern homes.", "To give families practical tips for saving energy at home."], "q": "What is the main purpose of the leaflet?", "id": "Q40", "num": 40}]}], "title": "Phần 6 · Leaflet", "max": 6}]};
+var state = {};
+var checkedCount = 0, score = 0;
+var ALLQ = [];
+DATA.sections.forEach(function(s){ s.parts.forEach(function(p){ p.qs.forEach(function(q){ q.sec = s.key; ALLQ.push(q); }); }); });
+
+function speak(text){
+  try{
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = 0.92;
+    var vs = speechSynthesis.getVoices().filter(function(v){return v.lang && v.lang.indexOf('en-GB')===0;});
+    if(vs.length) u.voice = vs[0];
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+var fcI = 0, fcBack = false, fcSeen = {};
+function escFc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+function fcBoldEx(ex,w){ var t=escFc(ex); var i=t.toLowerCase().indexOf(String(w).toLowerCase()); if(i>=0) t=t.substring(0,i)+'<b>'+t.substring(i,i+String(w).length)+'</b>'+t.substring(i+String(w).length); return t; }
+function renderFlashcards(){ gfcRender(); }
+function gfcRender(){
+  var c = DATA.flashcards[fcI];
+  var nn = String(fcI+1).padStart(2,'0');
+  var wq = String(c.word).replace(/'/g,"\\'");
+  var eq = String(c.ex).replace(/'/g,"\\'");
+  var hq = String(c.hint || '').replace(/'/g,"\\'");
+  document.getElementById('gfcInner').innerHTML =
+    '<div class="gfc-face gfc-front"><div class="gfc-pic"><img src="img/fc' + nn + '.jpg" alt="" onerror="this.parentNode.style.display=\'none\'"></div>' +
+    '<div class="gfc-clue">❓ ' + escFc(c.hint || '') + '</div>' +
+    '<div class="gfc-btnrow"><button class="giconbtn" title="Listen to the clue" onclick="event.stopPropagation(); speak(\'' + hq + '\')">🔊</button>' +
+    '<button class="giconbtn" style="background:#D97706" title="Flip the card" onclick="event.stopPropagation(); gfcFlip()">🔄</button></div>' +
+    '<div class="gfc-hint">Guess the word — then tap the card to check</div></div>' +
+    '<div class="gfc-face gfc-back"><div class="gfc-word">' + escFc(c.word) + '</div><span class="gfc-pos">' + escFc(c.pos || '') + '</span>' +
+    '<div class="gfc-ipa">' + escFc(c.ipa) + ' <button class="giconbtn" onclick="event.stopPropagation(); speak(\'' + wq + '\')">🔊</button></div>' +
+    '<div class="gfc-vn">' + escFc(c.vn) + '</div>' +
+    '<div class="gfc-def">' + escFc(c.def || '') + '</div>' +
+    '<div class="gfc-ex">' + fcBoldEx(c.ex, c.word) + ' <button class="giconbtn" onclick="event.stopPropagation(); speak(\'' + eq + '\')">🔊</button></div></div>';
+  document.getElementById('gfcCard').classList.toggle('flipped', fcBack);
+  document.getElementById('gfcCount').textContent = 'Card ' + (fcI+1) + ' / ' + DATA.flashcards.length;
+  document.getElementById('gfcBar').style.width = ((fcI+1) / DATA.flashcards.length * 100) + '%';
+}
+function gfcFlip(){ fcBack = !fcBack; if(fcBack) fcSeen[fcI] = 1; document.getElementById('gfcCard').classList.toggle('flipped', fcBack); }
+function gfcMove(d){ fcI = (fcI + d + DATA.flashcards.length) % DATA.flashcards.length; fcBack = false; gfcRender(); }
+document.addEventListener('click', function(e){
+  var b = (e.target && e.target.closest) ? e.target.closest('.speak') : null;
+  if(b){ e.stopPropagation(); speak(DATA.flashcards[+b.getAttribute('data-i')].word); }
+});
+function renderSections(){
+  var h = '';
+  DATA.sections.forEach(function(s){
+    h += '<div class="mission-head"><div class="ic">'+s.icon+'</div><div><h2>'+s.title+'</h2><p>'+s.max+' câu</p></div></div>';
+    s.parts.forEach(function(p){
+      if(p.intro) h += '<p class="part-intro">'+esc(p.intro)+'</p>';
+      if(p.passage) h += '<div class="passage">'+p.passage+'</div>';
+      p.qs.forEach(function(q){
+        h += '<div class="card"><div class="q">Question '+q.num+'. '+q.q+'</div>';
+        h += '<div class="opts">';
+        q.options.forEach(function(op,i){
+          h += '<label id="lab_'+q.id+'_'+i+'"><input type="radio" name="'+q.id+'" value="'+i+'"> '+'ABCD'[i]+'. '+esc(op)+'</label>';
+        });
+        h += '</div>';
+        h += '<button class="btn small blue" onclick="checkQ(\''+q.id+'\')">Check ✓</button>'
+           + '<div class="feedback" id="fb_'+q.id+'"></div>'
+           + '<div class="explain" id="ex_'+q.id+'">💡 '+esc(q.explain)+'</div></div>';
+      });
+    });
+  });
+  document.getElementById('sections').innerHTML = h;
+}
+function checkQ(id){
+  var q = ALLQ.find(function(x){return x.id===id;});
+  var fb = document.getElementById('fb_'+id);
+  var sel = document.querySelector('input[name="'+id+'"]:checked');
+  if(!sel){ fb.className='feedback no'; fb.textContent='Bạn chọn một đáp án trước đã nhé! 🙂'; return; }
+  var chosen = parseInt(sel.value);
+  var isRight = chosen === q.answer;
+  var wasChecked = state[id] && state[id].checked;
+  q.options.forEach(function(_,i){
+    var lab = document.getElementById('lab_'+id+'_'+i);
+    lab.classList.remove('correct','wrong');
+    if(i===q.answer) lab.classList.add('correct');
+    else if(i===chosen) lab.classList.add('wrong');
+  });
+  if(!wasChecked){ checkedCount++; if(isRight) score++; }
+  else if(state[id].right && !isRight){ score--; }
+  else if(!state[id].right && isRight){ score++; }
+  state[id] = { chosen: chosen, checked: true, right: isRight };
+  fb.className = 'feedback ' + (isRight ? 'ok' : 'no');
+  fb.textContent = isRight ? '✓ Đúng rồi! Giỏi lắm! 🎉' : '✗ Chưa đúng — đáp án đúng đã được tô xanh, đọc giải thích bên dưới nhé.';
+  document.getElementById('ex_'+id).style.display = 'block';
+  document.getElementById('progressLine').textContent = 'Đã kiểm tra: ' + checkedCount + ' / 40 câu 📚';
+  if(checkedCount === ALLQ.length) showReport();
+}
+function makeCode(){
+  var s = '';
+  ALLQ.forEach(function(q){
+    var st = state[q.id];
+    if(!st || !st.checked) s += '-';
+    else s += st.chosen;
+  });
+  return 'T10M6-' + s;
+}
+function showReport(){
+  var name = document.getElementById('studentName').value.trim() || 'Học sinh lớp 10';
+  document.getElementById('reportName').textContent = 'Học sinh: ' + name + ' 🌏';
+  document.getElementById('reportScore').textContent = score + ' / 40';
+  var per = '';
+  DATA.sections.forEach(function(s){
+    var sc = 0, tot = 0;
+    s.parts.forEach(function(p){ p.qs.forEach(function(q){ tot++; if(state[q.id] && state[q.id].right) sc++; }); });
+    per += '<span>'+s.title.split('·')[1].trim()+': '+sc+'/'+tot+'</span>';
+  });
+  document.getElementById('reportPer').innerHTML = per;
+  document.getElementById('reportFc').textContent = '🃏 Flashcards: đã lật xem ' + Object.keys(fcSeen).length + ' / 20 thẻ';
+  document.getElementById('reportMsg').textContent =
+    score>=36 ? 'Xuất sắc! Bạn đã sẵn sàng chinh phục đề thi tốt nghiệp rồi! 🏆🌏' :
+    score>=30 ? 'Rất tốt! Bạn nắm chắc phần lớn kiến thức Units 1–5. Xem lại vài câu sai là hoàn hảo! 💪' :
+    score>=20 ? 'Khá tốt! Đọc lại giải thích các câu sai, ôn flashcards thêm một lượt rồi làm lại nhé! 🌈' :
+                 'Đừng nản nhé! Ôn lại từ vựng và ngữ pháp Units 1–5, rồi thử sức lại — bạn sẽ tiến bộ rõ rệt! 🚀';
+  document.getElementById('reportCode').textContent = makeCode();
+  document.getElementById('report').style.display = 'block';
+  document.getElementById('report').scrollIntoView({behavior:'smooth'});
+}
+function startGame(){
+  var name = document.getElementById('studentName').value.trim();
+  if(!name){ alert('Bạn nhập họ tên trước khi bắt đầu nhé!'); return; }
+  document.getElementById('startCard').style.display = 'none';
+  document.getElementById('mainArea').style.display = 'block';
+  window.scrollTo(0,0);
+}
+function restoreGame(){
+  var code = document.getElementById('restoreCode').value.trim().toUpperCase();
+  if(code.indexOf('T10M6-') !== 0){ alert('Mã khôi phục chưa đúng — mã bắt đầu bằng T10M6- nhé!'); return; }
+  var digits = code.substring(6);
+  if(digits.length < ALLQ.length){ alert('Mã khôi phục chưa đủ dài, bạn kiểm tra lại nhé!'); return; }
+  if(!document.getElementById('studentName').value.trim()) document.getElementById('studentName').value = 'Học sinh lớp 10';
+  startGame();
+  ALLQ.forEach(function(q, i){
+    var ch = digits[i];
+    if(ch === '-') return;
+    var v = parseInt(ch);
+    if(isNaN(v)) return;
+    var inp = document.querySelector('input[name="'+q.id+'"][value="'+v+'"]');
+    if(inp){ inp.checked = true; checkQ(q.id); }
+  });
+}
+renderFlashcards();
+renderSections();
+</script>
+</body>
+</html>
